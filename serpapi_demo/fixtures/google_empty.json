@@ -1,0 +1,12 @@
+{
+  "search_metadata": {
+    "id": "demo-empty-page-1",
+    "status": "Success"
+  },
+  "search_information": {
+    "query_displayed": "no results for this demo",
+    "organic_results_state": "Fully empty"
+  },
+  "organic_results": [],
+  "error": "Google hasn't returned any results for this query."
+}

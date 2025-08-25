@@ -1,0 +1,7 @@
+{
+  "search_metadata": {
+    "id": "demo-status-error",
+    "status": "Error"
+  },
+  "error": "We couldn't get valid results for this search. Please try again later."
+}

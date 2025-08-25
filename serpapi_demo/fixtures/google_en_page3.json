@@ -1,0 +1,52 @@
+{
+  "search_metadata": {
+    "id": "demo-en-page-3",
+    "status": "Success"
+  },
+  "search_information": {
+    "query_displayed": "coffee",
+    "total_results": 3140000000,
+    "time_taken_displayed": 0.52,
+    "organic_results_state": "Results for exact spelling"
+  },
+  "organic_results": [
+    {
+      "position": 21,
+      "title": "Coffee glossary",
+      "link": "https://example.com/coffee/glossary",
+      "displayed_link": "example.com › coffee › glossary",
+      "snippet": "Common terms from extraction and body to crema and channeling, defined briefly.",
+      "source": "Example Journal"
+    },
+    {
+      "position": 22,
+      "title": "Buying beans: a checklist",
+      "link": "https://example.com/coffee/buying-checklist",
+      "displayed_link": "example.com › coffee › buying-checklist",
+      "snippet": "Check the roast date, origin information and whether the bag lists a process.",
+      "source": "Example Roasters"
+    },
+    {
+      "position": 23,
+      "title": "Troubleshooting bitter coffee",
+      "link": "https://example.com/coffee/bitter",
+      "displayed_link": "example.com › coffee › bitter",
+      "snippet": "Over-extraction, water that is too hot and an uneven grind are common causes.",
+      "source": "Example Lab"
+    }
+  ],
+  "pagination": {
+    "current": 3,
+    "other_pages": {
+      "1": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=0",
+      "2": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=10"
+    }
+  },
+  "serpapi_pagination": {
+    "current": 3,
+    "other_pages": {
+      "1": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=0",
+      "2": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=10"
+    }
+  }
+}

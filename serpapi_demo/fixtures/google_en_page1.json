@@ -1,0 +1,110 @@
+{
+  "search_metadata": {
+    "id": "demo-en-page-1",
+    "status": "Success"
+  },
+  "search_information": {
+    "query_displayed": "coffee",
+    "total_results": 3140000000,
+    "time_taken_displayed": 0.38,
+    "organic_results_state": "Results for exact spelling"
+  },
+  "organic_results": [
+    {
+      "position": 1,
+      "title": "Coffee — Wikipedia",
+      "link": "https://example.com/coffee/wikipedia",
+      "displayed_link": "example.com › coffee › wikipedia",
+      "snippet": "Coffee is a brewed beverage prepared from roasted coffee beans, the seeds of berries from certain Coffea species.",
+      "source": "Wikipedia"
+    },
+    {
+      "position": 2,
+      "title": "How to brew coffee at home",
+      "link": "https://example.com/coffee/brewing-guide",
+      "displayed_link": "example.com › coffee › brewing-guide",
+      "snippet": "A step-by-step guide to grind size, water temperature and brew ratio for filter coffee.",
+      "source": "Example Kitchen"
+    },
+    {
+      "position": 3,
+      "title": "Coffee bean varieties explained",
+      "link": "https://example.com/coffee/bean-varieties",
+      "displayed_link": "example.com › coffee › bean-varieties",
+      "snippet": "Arabica and robusta differ in flavour, caffeine content and the climate they grow in.",
+      "source": "Example Roasters"
+    },
+    {
+      "position": 4,
+      "title": "Espresso vs. filter coffee",
+      "link": "https://example.com/coffee/espresso-vs-filter",
+      "displayed_link": "example.com › coffee › espresso-vs-filter",
+      "snippet": "Both start with ground coffee; pressure, grind and contact time produce very different cups.",
+      "source": "Example Journal"
+    },
+    {
+      "position": 5,
+      "title": "A short history of coffee",
+      "link": "https://example.com/coffee/history",
+      "displayed_link": "example.com › coffee › history",
+      "snippet": "From Ethiopian highlands to Ottoman coffee houses and the modern specialty movement.",
+      "source": "Example History"
+    },
+    {
+      "position": 6,
+      "title": "Coffee storage: keep it fresh",
+      "link": "https://example.com/coffee/storage",
+      "displayed_link": "example.com › coffee › storage",
+      "snippet": "Air, light, heat and moisture are the four things to keep away from roasted beans.",
+      "source": "Example Kitchen"
+    },
+    {
+      "position": 7,
+      "title": "Grind size chart",
+      "link": "https://example.com/coffee/grind-size",
+      "displayed_link": "example.com › coffee › grind-size",
+      "snippet": "Match the grind to the brewer: coarse for French press, medium for drip, fine for espresso.",
+      "source": "Example Roasters"
+    },
+    {
+      "position": 8,
+      "title": "Coffee and water quality",
+      "link": "https://example.com/coffee/water-quality",
+      "displayed_link": "example.com › coffee › water-quality",
+      "snippet": "Mineral content changes extraction; very soft or heavily chlorinated water flattens flavour.",
+      "source": "Example Lab"
+    },
+    {
+      "position": 9,
+      "title": "Cold brew basics",
+      "link": "https://example.com/coffee/cold-brew",
+      "displayed_link": "example.com › coffee › cold-brew",
+      "snippet": "Time replaces heat: steep coarse grounds in cold water for 12 to 18 hours, then filter.",
+      "source": "Example Kitchen"
+    },
+    {
+      "position": 10,
+      "title": "Decaffeination methods",
+      "link": "https://example.com/coffee/decaf",
+      "displayed_link": "example.com › coffee › decaf",
+      "snippet": "Solvent, CO2 and water-process decaffeination remove caffeine before roasting.",
+      "source": "Example Journal"
+    }
+  ],
+  "pagination": {
+    "current": 1,
+    "next": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=10",
+    "other_pages": {
+      "2": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=10",
+      "3": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=20"
+    }
+  },
+  "serpapi_pagination": {
+    "current": 1,
+    "next": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=10",
+    "other_pages": {
+      "2": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=10",
+      "3": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=20"
+    }
+  }
+}

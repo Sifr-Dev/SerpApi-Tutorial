@@ -1,0 +1,108 @@
+{
+  "search_metadata": {
+    "id": "demo-ar-page-1",
+    "status": "Success"
+  },
+  "search_information": {
+    "query_displayed": "قهوة",
+    "total_results": 181000000,
+    "time_taken_displayed": 0.38,
+    "organic_results_state": "Results for exact spelling"
+  },
+  "organic_results": [
+    {
+      "position": 1,
+      "title": "القهوة — ويكيبيديا",
+      "link": "https://example.com/ar/coffee/wikipedia",
+      "displayed_link": "example.com › ar › coffee › wikipedia",
+      "snippet": "القهوة مشروب يُحضَّر من حبوب البن المحمّصة، وهي بذور ثمار نبات البن.",
+      "source": "ويكيبيديا"
+    },
+    {
+      "position": 2,
+      "title": "دليل تحضير القهوة في المنزل",
+      "link": "https://example.com/ar/coffee/brewing-guide",
+      "displayed_link": "example.com › ar › coffee › brewing-guide",
+      "snippet": "خطوات عملية لضبط درجة الطحن وحرارة الماء ونسبة القهوة إلى الماء.",
+      "source": "مطبخ المثال"
+    },
+    {
+      "position": 3,
+      "title": "أنواع حبوب البن",
+      "link": "https://example.com/ar/coffee/bean-varieties",
+      "displayed_link": "example.com › ar › coffee › bean-varieties",
+      "snippet": "تختلف الأرابيكا والروبستا في النكهة ونسبة الكافيين والمناخ المناسب للزراعة.",
+      "source": "محمصة المثال"
+    },
+    {
+      "position": 4,
+      "title": "الإسبريسو والقهوة المقطّرة",
+      "link": "https://example.com/ar/coffee/espresso-vs-filter",
+      "displayed_link": "example.com › ar › coffee › espresso-vs-filter",
+      "snippet": "كلتاهما تبدأ من البن المطحون، لكن الضغط والطحن وزمن التلامس تصنع كوبين مختلفين.",
+      "source": "مجلة المثال"
+    },
+    {
+      "position": 5,
+      "title": "حفظ القهوة طازجة",
+      "link": "https://example.com/ar/coffee/storage",
+      "displayed_link": "example.com › ar › coffee › storage",
+      "snippet": "الهواء والضوء والحرارة والرطوبة أربعة عوامل يجب إبعادها عن الحبوب المحمّصة.",
+      "source": "مطبخ المثال"
+    },
+    {
+      "position": 6,
+      "title": "جدول درجات الطحن",
+      "link": "https://example.com/ar/coffee/grind-size",
+      "displayed_link": "example.com › ar › coffee › grind-size",
+      "snippet": "اختر الطحن الخشن للفرنش برس، والمتوسط للقهوة المقطّرة، والناعم للإسبريسو.",
+      "source": "محمصة المثال"
+    },
+    {
+      "position": 7,
+      "title": "جودة الماء في تحضير القهوة",
+      "link": "https://example.com/ar/coffee/water-quality",
+      "displayed_link": "example.com › ar › coffee › water-quality",
+      "snippet": "تؤثر المعادن الذائبة في الاستخلاص، وقد تُضعف الماء العذب جدًا النكهة.",
+      "source": "مختبر المثال"
+    },
+    {
+      "position": 8,
+      "title": "القهوة الباردة",
+      "link": "https://example.com/ar/coffee/cold-brew",
+      "displayed_link": "example.com › ar › coffee › cold-brew",
+      "snippet": "ينوب الوقت عن الحرارة: انقع طحنًا خشنًا في ماء بارد من 12 إلى 18 ساعة ثم صفِّه.",
+      "source": "مطبخ المثال"
+    },
+    {
+      "position": 9,
+      "title": "طرق إزالة الكافيين",
+      "link": "https://example.com/ar/coffee/decaf",
+      "displayed_link": "example.com › ar › coffee › decaf",
+      "snippet": "تُزال الكافيين بالمذيبات أو ثاني أكسيد الكربون أو الماء قبل التحميص.",
+      "source": "مجلة المثال"
+    },
+    {
+      "position": 10,
+      "title": "تذوّق القهوة",
+      "link": "https://example.com/ar/coffee/cupping",
+      "displayed_link": "example.com › ar › coffee › cupping",
+      "snippet": "التذوّق طريقة موحّدة لمقارنة الرائحة والحموضة والقوام والمذاق المتبقي.",
+      "source": "مختبر المثال"
+    }
+  ],
+  "pagination": {
+    "current": 1,
+    "next": "https://serpapi.com/search.json?engine=google&q=قهوة&hl=ar&start=10",
+    "other_pages": {
+      "2": "https://serpapi.com/search.json?engine=google&q=قهوة&hl=ar&start=10"
+    }
+  },
+  "serpapi_pagination": {
+    "current": 1,
+    "next": "https://serpapi.com/search.json?engine=google&q=قهوة&hl=ar&start=10",
+    "other_pages": {
+      "2": "https://serpapi.com/search.json?engine=google&q=قهوة&hl=ar&start=10"
+    }
+  }
+}

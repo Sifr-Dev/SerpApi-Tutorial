@@ -1,0 +1,110 @@
+{
+  "search_metadata": {
+    "id": "demo-en-page-2",
+    "status": "Success"
+  },
+  "search_information": {
+    "query_displayed": "coffee",
+    "total_results": 3140000000,
+    "time_taken_displayed": 0.45,
+    "organic_results_state": "Results for exact spelling"
+  },
+  "organic_results": [
+    {
+      "position": 11,
+      "title": "Coffee cupping: how to taste",
+      "link": "https://example.com/coffee/cupping",
+      "displayed_link": "example.com › coffee › cupping",
+      "snippet": "Cupping is a standardised way to compare aroma, acidity, body and aftertaste.",
+      "source": "Example Lab"
+    },
+    {
+      "position": 12,
+      "title": "Milk and coffee pairings",
+      "link": "https://example.com/coffee/milk",
+      "displayed_link": "example.com › coffee › milk",
+      "snippet": "Steamed, textured microfoam behaves differently from cold milk in espresso drinks.",
+      "source": "Example Kitchen"
+    },
+    {
+      "position": 13,
+      "title": "Roast profiles and flavour",
+      "link": "https://example.com/coffee/roast-profiles",
+      "displayed_link": "example.com › coffee › roast-profiles",
+      "snippet": "Lighter roasts keep origin character; darker roasts add caramel and smoky notes.",
+      "source": "Example Roasters"
+    },
+    {
+      "position": 14,
+      "title": "Single origin or blend?",
+      "link": "https://example.com/coffee/single-origin-blend",
+      "displayed_link": "example.com › coffee › single-origin-blend",
+      "snippet": "Single origins highlight a place; blends aim for balance and consistency.",
+      "source": "Example Journal"
+    },
+    {
+      "position": 15,
+      "title": "Coffee equipment for beginners",
+      "link": "https://example.com/coffee/equipment",
+      "displayed_link": "example.com › coffee › equipment",
+      "snippet": "A grinder matters more than the brewer: consistent particles make repeatable cups.",
+      "source": "Example Kitchen"
+    },
+    {
+      "position": 16,
+      "title": "Caffeine content by drink",
+      "link": "https://example.com/coffee/caffeine",
+      "displayed_link": "example.com › coffee › caffeine",
+      "snippet": "Espresso, drip and cold brew differ in serving size as well as concentration.",
+      "source": "Example Lab"
+    },
+    {
+      "position": 17,
+      "title": "Water temperature and extraction",
+      "link": "https://example.com/coffee/temperature",
+      "displayed_link": "example.com › coffee › temperature",
+      "snippet": "Most filter recipes sit between 90 and 96 degrees Celsius; hotter is not always better.",
+      "source": "Example Lab"
+    },
+    {
+      "position": 18,
+      "title": "Recycling coffee grounds",
+      "link": "https://example.com/coffee/grounds-reuse",
+      "displayed_link": "example.com › coffee › grounds-reuse",
+      "snippet": "Used grounds can be composted or used as a mild abrasive around the home.",
+      "source": "Example Journal"
+    },
+    {
+      "position": 19,
+      "title": "Coffee in the office",
+      "link": "https://example.com/coffee/office",
+      "displayed_link": "example.com › coffee › office",
+      "snippet": "Batch brewing, cleaning routines and a simple grinder keep workplace coffee drinkable.",
+      "source": "Example Kitchen"
+    },
+    {
+      "position": 20,
+      "title": "Understanding acidity",
+      "link": "https://example.com/coffee/acidity",
+      "displayed_link": "example.com › coffee › acidity",
+      "snippet": "Bright acidity is a flavour sensation, not the same thing as a low pH.",
+      "source": "Example Lab"
+    }
+  ],
+  "pagination": {
+    "current": 2,
+    "next": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=20",
+    "other_pages": {
+      "1": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=0",
+      "3": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=20"
+    }
+  },
+  "serpapi_pagination": {
+    "current": 2,
+    "next": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=20",
+    "other_pages": {
+      "1": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=0",
+      "3": "https://serpapi.com/search.json?engine=google&q=coffee&hl=en&start=20"
+    }
+  }
+}
