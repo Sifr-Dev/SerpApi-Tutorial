@@ -1,0 +1,50 @@
+{
+  "search_metadata": {
+    "id": "demo-ar-page-2",
+    "status": "Success"
+  },
+  "search_information": {
+    "query_displayed": "قهوة",
+    "total_results": 181000000,
+    "time_taken_displayed": 0.45,
+    "organic_results_state": "Results for exact spelling"
+  },
+  "organic_results": [
+    {
+      "position": 11,
+      "title": "درجات التحميص والنكهة",
+      "link": "https://example.com/ar/coffee/roast-profiles",
+      "displayed_link": "example.com › ar › coffee › roast-profiles",
+      "snippet": "التحميص الفاتح يحافظ على طابع الأصل، والغامق يضيف نكهات الكراميل والدخان.",
+      "source": "محمصة المثال"
+    },
+    {
+      "position": 12,
+      "title": "معدات القهوة للمبتدئين",
+      "link": "https://example.com/ar/coffee/equipment",
+      "displayed_link": "example.com › ar › coffee › equipment",
+      "snippet": "المطحنة أهم من أداة التحضير، لأن انتظام الجزيئات يجعل النتيجة قابلة للتكرار.",
+      "source": "مطبخ المثال"
+    },
+    {
+      "position": 13,
+      "title": "نسبة الكافيين في المشروبات",
+      "link": "https://example.com/ar/coffee/caffeine",
+      "displayed_link": "example.com › ar › coffee › caffeine",
+      "snippet": "تختلف الإسبريسو والقهوة المقطّرة والباردة في حجم الحصة وتركيز الكافيين.",
+      "source": "مختبر المثال"
+    }
+  ],
+  "pagination": {
+    "current": 2,
+    "other_pages": {
+      "1": "https://serpapi.com/search.json?engine=google&q=قهوة&hl=ar&start=0"
+    }
+  },
+  "serpapi_pagination": {
+    "current": 2,
+    "other_pages": {
+      "1": "https://serpapi.com/search.json?engine=google&q=قهوة&hl=ar&start=0"
+    }
+  }
+}
