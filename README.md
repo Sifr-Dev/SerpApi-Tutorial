@@ -310,7 +310,7 @@ Additional rules:
   may include `Google hasn't returned any results for this query.` The CLI
   prints that message as a note.
 - **Retries are opt-in** (`--retries N`, default `0`). The client retries
-  `429`, `500`, `502`, `503`, `504` and transport errors with exponential
+  `429`, `500`, `503` and transport errors with exponential
   backoff (1s, 2s, 4s… capped at 20s) and honours a numeric `Retry-After`
   header. Deterministic `4xx` responses are never retried.
 - **A `429` is ambiguous**: it can mean "slow down" or "quota exhausted".
