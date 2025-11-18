@@ -37,7 +37,7 @@ PAGE_SIZE = 10
 
 #: Status codes that are worth retrying: the documented throughput/quota
 #: response and server-side failures. Everything else is deterministic.
-RETRYABLE_STATUS = frozenset({429, 500, 502, 503, 504})
+RETRYABLE_STATUS = frozenset({429, 500, 503})
 
 #: Documented `device` values.
 SUPPORTED_DEVICES = ("desktop", "tablet", "mobile")
