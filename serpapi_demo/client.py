@@ -90,8 +90,8 @@ class SerpApiClient:
 
     The client builds query strings with :mod:`urllib.parse`, sends them with
     :mod:`urllib.request`, maps documented HTTP errors to exceptions, checks
-    ``search_metadata.status``, and optionally retries 429/5xx responses and
-    transport failures with exponential backoff.
+    ``search_metadata.status``, and optionally retries documented 429/500/503
+    responses and transport failures with exponential backoff.
     """
 
     def __init__(
