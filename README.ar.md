@@ -285,6 +285,32 @@ python3 -m serpapi_demo --mock "coffee" --json --pages 1 | python3 -m json.tool
 يحتوي المستند على `query` و`request_url` مع إخفاء المفتاح و`mode` ومصفوفة
 `pages`، حيث يحمل كل عنصر `start` والاستجابة المحللة `response`.
 
+### من كود Python
+
+يستدعي [`examples/quickstart.py`](examples/quickstart.py) المكتبة مباشرة. يستخدم
+الواجهة الحقيقية عند ضبط `SERPAPI_API_KEY`، وخادم المحاكاة دون ذلك:
+
+<div dir="ltr" align="left">
+
+```bash
+python3 examples/quickstart.py
+```
+
+</div>
+
+<div dir="ltr" align="left">
+
+```python
+from serpapi_demo.client import SearchConfig, SerpApiClient
+
+client = SerpApiClient(SearchConfig(api_key="...", hl="en", gl="us"))
+for start, payload in client.paginate("coffee", pages=2):
+    for result in payload["organic_results"]:
+        print(result["position"], result["title"])
+```
+
+</div>
+
 ## التعامل مع الاستجابة
 
 يقرأ العميل الحقول التي تظهر في أمثلة الاستجابة الرسمية فقط:
@@ -447,6 +473,7 @@ serpapi/
 ├── README.ar.md              # هذا الملف
 ├── VALIDATION.md             # ما تم التحقق منه والأوامر المنفذة ومخرجاتها
 ├── .env.example              # قالب مفتاح وهمي
+├── examples/quickstart.py    # مثال على استخدام المكتبة
 ├── serpapi_demo/
 │   ├── __init__.py
 │   ├── __main__.py           # python3 -m serpapi_demo
