@@ -226,6 +226,25 @@ python3 -m serpapi_demo --mock "coffee" --json --pages 1 | python3 -m json.tool
 The document contains `query`, a redacted `request_url`, `mode`, and a `pages`
 array where each item has `start` and the parsed `response`.
 
+### From Python code
+
+[`examples/quickstart.py`](examples/quickstart.py) calls the library directly.
+It uses the live API when `SERPAPI_API_KEY` is set and the offline mock
+otherwise:
+
+```bash
+python3 examples/quickstart.py
+```
+
+```python
+from serpapi_demo.client import SearchConfig, SerpApiClient
+
+client = SerpApiClient(SearchConfig(api_key="...", hl="en", gl="us"))
+for start, payload in client.paginate("coffee", pages=2):
+    for result in payload["organic_results"]:
+        print(result["position"], result["title"])
+```
+
 ## Response handling
 
 The client reads only fields that appear in the official response examples:
@@ -376,6 +395,7 @@ serpapi/
 ├── README.ar.md              # Arabic translation
 ├── VALIDATION.md             # what was verified, commands run, outputs
 ├── .env.example              # placeholder key template
+├── examples/quickstart.py    # library-level example
 ├── serpapi_demo/
 │   ├── __init__.py
 │   ├── __main__.py           # python3 -m serpapi_demo
