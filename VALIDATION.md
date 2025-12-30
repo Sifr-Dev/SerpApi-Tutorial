@@ -161,3 +161,166 @@ HTTP status: 403
 ```
 
 ### 3.7 Dry run (no request, key redacted)
+
+```console
+$ python3 -m serpapi_demo "coffee" --hl en --gl us \
+    --location "Austin,Texas,United States" --start 10 --dry-run
+Dry run — no HTTP request was made.
+GET https://serpapi.com/search?engine=google&q=coffee&hl=en&gl=us&location=Austin%2CTexas%2CUnited+States&device=desktop&start=10&api_key=REDACTED
+
+Parameters that would be sent:
+  engine=google
+  q=coffee
+  hl=en
+  gl=us
+  location=Austin,Texas,United States
+  device=desktop
+  start=10
+  api_key=REDACTED
+
+API key source: placeholder (dry run)
+Official parameter reference: https://serpapi.com/search-api
+```
+
+### 3.8 JSON mode
+
+```console
+$ python3 -m serpapi_demo --mock "coffee" --json --pages 1 | python3 -c \
+  'import json,sys; d=json.load(sys.stdin); print("pages:", len(d["pages"]), "results:", len(d["pages"][0]["response"]["organic_results"]), "url:", d["request_url"])'
+pages: 1 results: 10 url: http://127.0.0.1:46621/search?engine=google&q=coffee&device=desktop&api_key=REDACTED
+```
+
+The ephemeral port varies per run.
+
+### 3.9 Bilingual parity
+
+Command sets extracted from both READMEs, with translated trailing comments
+removed:
+
+```console
+$ python3 - <<'PY'
+import re
+def cmds(p):
+    s = open(p, encoding="utf-8").read()
+    return {c.strip().split(" # ")[0].strip()
+            for c in re.findall(r"python3 -m serpapi_demo[^\n`]*", s)}
+en, ar = cmds("README.md"), cmds("README.ar.md")
+print("identical command set:", en == ar, "| count:", len(en))
+PY
+identical command set: True | count: 13
+```
+
+Both files also contain the same option table, parameter table, status table,
+mock-scenario table (with the same statuses) and the same official links. Prose
+is Arabic; identifiers, commands, paths and technical terms remain LTR. The
+Arabic document is wrapped in an RTL container, with each fenced code block in
+an explicit LTR container.
+
+### 3.10 Secret and repository hygiene
+
+```console
+$ grep -RInE "([A-Fa-f0-9]{32,}|sk-[A-Za-z0-9]{20,}|api_key=[A-Za-z0-9]{16,})" \
+    --exclude-dir=.git --exclude-dir=__pycache__ .
+no key-like strings found
+
+$ test -e .env && echo "unexpected .env exists" || echo "no .env present"
+no .env present
+```
+
+```console
+$ git check-ignore -v .env
+.gitignore:2:.env	.env
+
+$ git grep -nE "([A-Fa-f0-9]{32,}|sk-[A-Za-z0-9]{20,}|api_key=[A-Za-z0-9]{16,})" \
+    || echo "tracked files: no key-like strings"
+tracked files: no key-like strings
+```
+
+- `.env` and `.env.*` are git-ignored (`.env.example` is the only template).
+- `api_key` is placed only in the outbound request URL; dry-run and JSON mode
+  use `REDACTED`.
+- Tests assert the fixtures never echo the key
+  (`test_fixtures_never_echo_the_api_key`) and the CLI never prints it.
+
+### 3.11 Clean-clone reproducibility
+
+The committed tree was cloned to a fresh directory and exercised there:
+
+```console
+$ git clone -q . /tmp/opencode/serpapi-clean
+$ cd /tmp/opencode/serpapi-clean
+$ python3 -m unittest discover -s tests -t .
+Ran 32 tests in 10.053s
+
+OK
+$ python3 -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3 | tail -1
+Done: 3 page(s), 23 organic result(s), 23 unique link(s).
+```
+
+No untracked files, environment variables or pre-existing bytecode were needed.
+
+### 3.12 Library-level example
+
+```console
+$ python3 examples/quickstart.py
+Mode: offline mock (set SERPAPI_API_KEY to run live)
+
+start=0 status=Success
+  1. Coffee — Wikipedia
+     https://example.com/coffee/wikipedia
+  2. How to brew coffee at home
+     https://example.com/coffee/brewing-guide
+  3. Coffee bean varieties explained
+     https://example.com/coffee/bean-varieties
+
+start=10 status=Success
+  11. Coffee cupping: how to taste
+     https://example.com/coffee/cupping
+  ...
+```
+
+The script selects the live endpoint only when `SERPAPI_API_KEY` is present; it
+was verified in offline mode.
+
+---
+
+## 4. Assumptions and gaps
+
+1. **No live call was made.** There was no API key in the environment, so real
+   HTTP responses, plan quotas and live ranking behaviour were not exercised.
+   The implementation is verified against the documented contract and the local
+   mock only.
+2. **Fixtures are synthetic.** Titles, snippets and `example.com` links were
+   written by hand using documented field names. They are not recorded SerpApi
+   data and do not represent Google rankings.
+3. **Mock-only messages are labelled.** Bodies for `403`, `404`, `410` and
+   `500` start with `Mock server:` so no reader mistakes them for official
+   SerpApi messages. The `400`, `401` and `429` bodies reuse the exact strings
+   shown in the official examples.
+4. **Only the `google` engine is implemented**, as scoped. `tbm`/`udm` variants
+   are out of scope.
+5. **`Processing` and `Queued` statuses are not exercised.** The client passes
+   them through without error; only `Error` raises. The docs mention both as
+   transient states of async/queued searches.
+6. **Retry behaviour is a local policy**, not a documented requirement. The
+   status lists and `Retry-After` handling are conventional; the choice to keep
+   retries off by default is deliberate.
+7. **Rate limiting and concurrency were not tested.** `ThreadingHTTPServer` is
+   used only for the mock; the client is synchronous.
+8. **The documentation may change.** All claims are pinned to the fetch date
+   (2025-01-06); re-check before production use.
+
+## 5. Result
+
+All local checks passed:
+
+- byte-compilation: exit `0`
+- test suite: `32` tests, `OK`
+- mock runs: English 3 pages / 23 results, Arabic 2 pages / 13 results
+- offline network-namespace run: passed
+- documented error demos: exit `1` with the expected messages
+- dry-run redaction: verified
+- bilingual command parity: `13/13`
+- library example: passed offline
+- clean clone: tests and mock run passed
+- secret scan: clean
