@@ -203,11 +203,11 @@ import re
 def cmds(p):
     s = open(p, encoding="utf-8").read()
     return {c.strip().split(" # ")[0].strip()
-            for c in re.findall(r"python3 -m serpapi_demo[^\n`]*", s)}
+            for c in re.findall(r"python3 (?:-m serpapi_demo|examples/quickstart\.py)[^\n`]*", s)}
 en, ar = cmds("README.md"), cmds("README.ar.md")
 print("identical command set:", en == ar, "| count:", len(en))
 PY
-identical command set: True | count: 13
+identical command set: True | count: 14
 ```
 
 Both files also contain the same option table, parameter table, status table,
@@ -320,7 +320,7 @@ All local checks passed:
 - offline network-namespace run: passed
 - documented error demos: exit `1` with the expected messages
 - dry-run redaction: verified
-- bilingual command parity: `13/13`
+- bilingual command parity: `14/14`
 - library example: passed offline
 - clean clone: tests and mock run passed
 - secret scan: clean
