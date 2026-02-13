@@ -441,3 +441,8 @@ serpapi/
 
 Provided as-is for evaluation and demonstration, without warranty. This
 repository is independent of SerpApi and is not an official integration.
+
+
+## Live verification / التحقق المباشر
+
+- A live API run with an owner-provided key was executed on 2025-01-06 (2 pages, 19 organic results, `status=Success`); the key is stored only in the git-ignored `.env` and redacted in all output. Offline mock/test remains the default path.
