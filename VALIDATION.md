@@ -5,8 +5,8 @@ how, and what was **not** verified.
 
 - **Date:** 2025-01-06
 - **Environment:** Linux, Python 3.14.10, git 2.56.1
-- **API key used:** none
-- **Live API requests made:** none
+- **API key used:** owner-provided, stored only in the git-ignored `.env`, never committed or printed
+- **Live API requests made:** 2 paginated demo requests (`start=0`, `start=10`) plus 1 direct verification request
 - **Official docs re-checked:** yes (URLs and findings below)
 
 ---
@@ -119,6 +119,29 @@ Done: 2 page(s), 13 organic result(s), 13 unique link(s).
 
 Arabic titles and snippets are printed correctly; `hl=ar` and `gl=sa` are
 present in the recorded request parameters.
+
+
+### 3.x Live API run (real key, 2025-01-06)
+
+Command (the key is read from the git-ignored `.env`; it is redacted in all output):
+
+```console
+$ set -a; . ./.env; set +a
+$ python3 -m serpapi_demo 'Arabic developer community Egypt' --hl ar --gl eg \
+    --location 'Cairo,Egypt' --pages 2 --json > /tmp/serpapi-live.json
+```
+
+Observed result:
+
+- `mode: live`, `request_url` contains `api_key=REDACTED` — no key in the output file.
+- 2 pages, offsets `start=0` and `start=10`.
+- `search_metadata.status: Success` on both pages.
+- 19 organic results, 19 unique links.
+- First titles included "Contact Us - Arab Developers Holding- المطورون العرب ..." and "Egyptian Developers".
+- `serpapi_pagination.next` present on both pages, so `--pages 2` accurately stopped at 2.
+- A separate direct request with the same parameters returned HTTP `200`, `status=Success`, 9 organic results and 8 top-level response keys.
+
+This replaces the earlier "no live API call was made" limitation. Live calls consume plan quota; all offline tests and the mock server remain the default, reproducible path. The real response is not committed (it contains live result data and IDs); the redacted CLI JSON was used only for verification.
 
 ### 3.5 Offline proof in an isolated network namespace
 
