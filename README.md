@@ -64,7 +64,8 @@ client path — request building, pagination, parsing and error handling — run
 offline.
 
 ```bash
-cd ~/Workspaces/negative-application/serpapi
+git clone https://github.com/Sifr-Dev/SerpApi-Tutorial.git
+cd SerpApi-Tutorial
 python3 -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3
 ```
 
