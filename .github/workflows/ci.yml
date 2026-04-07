@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # No dependencies are installed on purpose: the demo and its 32 tests
+      # use the standard library only. There is nothing to pin.
+      - name: Show interpreter
+        run: |
+          python3 -V
+          python3 -c "import sys; print(sys.executable)"
+
+      - name: Byte-compile the package, tests and examples
+        run: python3 -m compileall -q serpapi_demo tests examples
+
+      - name: Offline test suite (32 tests, no network, no API key)
+        run: python3 -m unittest discover -s tests -t . -v
+
+      - name: Offline mock smoke run
+        run: python3 -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3 | tail -n 1
