@@ -33,6 +33,7 @@ SerpApi، مكتوب بلغة Python وباستخدام المكتبة القي�
 - سيناريوهات خادم المحاكاة
 - بنية المشروع
 - الافتراضات والقيود
+- التحقق المباشر (live verification)
 - الوثائق الرسمية
 
 > ملاحظة: مخرجات سطر الأوامر تبقى بالإنجليزية لأنها أداة تقنية موجهة
@@ -497,8 +498,10 @@ serpapi/
   وهي خارج النطاق.
 - خادم المحاكاة ليس محاكيًا لـ Google ولا لترتيب SerpApi. يعيد مستندات
   اصطناعية ثابتة ومجموعة صغيرة من الأخطاء الموثّقة.
-- روابط النتائج في البيانات تستخدم `example.com` عمدًا. لم تُسجَّل أي
-  استجابة حقيقية من SerpApi، ولم يُستخدم أي مفتاح API أثناء بناء هذا العرض.
+- روابط النتائج في البيانات تستخدم `example.com` عمدًا. لم تُسجَّل أي استجابة
+  حقيقية أثناء كتابة البيانات الاصطناعية، ولم يُستخدم أي مفتاح API في تلك
+  المرحلة؛ وقد تجاوز ذلك الاستدعاء الحقيقي الموثَّق في قسم
+  [التحقق المباشر](#live-verification). ولا يُحفظ أي مفتاح داخل المستودع.
 - الاستدعاءات الحقيقية تستهلك عمليات بحث من الخطة؛ والطلبات المتطابقة
   المخبأة مجانية وفق الوثائق، ولهذا يكون `no_cache` معطلًا افتراضيًا.
 - قد تغيّر SerpApi المعاملات وحقول الاستجابة. لا يثبّت هذا العرض إصدارًا
@@ -506,6 +509,54 @@ serpapi/
 - عمق الترقيم محدود من Google، وليس من هذا العميل.
 - `--endpoint` خيار متقدم للوكلاء الوسيطين أو المحاكاة المحلية، وهو مخفي من
   `--help` لتجنب الإيحاء بنقاط نهاية إنتاجية بديلة.
+
+<a id="live-verification"></a>
+
+## Live verification / التحقق المباشر
+
+أُجري استدعاء حقيقي إلى SerpApi في **2025-01-06** بمفتاح قدّمه صاحب المشروع.
+المفتاح موجود فقط في ملف `.env` المستبعد من Git، ولا يُرفع إلى المستودع ولا
+يُطبع في المخرجات ولا يُحفظ على القرص في أي ملف آخر.
+
+<div dir="ltr" align="left">
+
+```bash
+set -a; . ./.env; set +a
+python3 -m serpapi_demo "Arabic developer community Egypt" \
+  --hl ar --gl eg --location "Cairo,Egypt" --pages 2 --json
+```
+
+</div>
+
+المشاهدات:
+
+- صفحتان عند الإزاحتين `start=0` و`start=10`، و`search_metadata.status` بقيمة
+  `Success` في كلتيهما.
+- 19 نتيجة عضوية و19 رابطًا فريدًا.
+- `serpapi_pagination.next` موجود في الصفحتين، لذلك توقف `--pages 2` عند
+  الصفحة الثانية كما طُلب.
+- احتوى `request_url` المطبوع على `api_key=REDACTED`، ولم يحتوِ ملف مخرجات
+  JSON على المفتاح.
+- استدعاء مباشر إضافي بالمعاملات نفسها أعاد HTTP `200` مع `status=Success`
+  و9 نتائج عضوية و8 مفاتيح في مستوى الاستجابة الأعلى.
+- الاستجابة الحقيقية غير مرفوعة إلى المستودع لأنها تحتوي بيانات نتائج ومعرّفات
+  بحث حقيقية. ويبقى خادم المحاكاة والاختبارات دون اتصال هو المسار الافتراضي
+  القابل للتكرار؛ والاستدعاءات الحقيقية تستهلك من حصة الخطة، بينما الطلبات
+  المتطابقة المخزَّنة مؤقتًا مجانية وفق الوثائق.
+
+<div dir="ltr" align="left">
+
+**In English:** the same call was executed on 2025-01-06 with an owner-provided
+key (`--hl ar --gl eg --location 'Cairo,Egypt'`, query
+"Arabic developer community Egypt", `--pages 2`). It returned 2 pages at
+offsets `start=0` and `start=10`, `status=Success` on both, 19 organic results
+and 19 unique links, and `serpapi_pagination.next` on both pages. The printed
+`request_url` carried `api_key=REDACTED`, and the key was never written outside
+the git-ignored `.env`. A separate direct request with the same parameters
+returned HTTP `200`, `status=Success`, 9 organic results and 8 top-level
+response keys. The offline mock and tests remain the default, reproducible path.
+
+</div>
 
 ## الوثائق الرسمية
 
@@ -524,8 +575,3 @@ serpapi/
 مستقل عن SerpApi وليس تكاملًا رسميًا.
 
 </div>
-
-
-## Live verification / التحقق المباشر
-
-- تم تنفيذ استدعاء حقيقي إلى SerpApi بمفتاح قدّمه صاحب المشروع في ٢٠٢٦-١١-٢٩ (صفحتان، ١٩ نتيجة عضوية، `status=Success`)؛ المفتاح محفوظ فقط في ملف `.env` المستبعد من Git ويظهر دائمًا بصيغة `REDACTED` في المخرجات. يظل المسار دون اتصال هو الافتراضي للتجربة.)
