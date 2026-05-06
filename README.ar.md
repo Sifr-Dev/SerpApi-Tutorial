@@ -244,6 +244,13 @@ python3 -m serpapi_demo "قهوة" --hl ar --gl sa --pages 2
 `urllib.parse` الاستعلامات العربية ترميزًا نسبيًا، ولا يبني العميل سلسلة
 الاستعلام يدويًا.
 
+يوجد مسار عربي كامل خطوة بخطوة — الفرق بين `hl` و`gl`، و`location=Cairo,Egypt`،
+وإخفاء المفتاح في وضع التشغيل الجاف (dry-run)، وخادم المحاكاة، والشكل الحقيقي،
+ومخرجات JSON، ورموز الخروج — في
+[`examples/arabic-walkthrough.md`](examples/arabic-walkthrough.md)، والتسجيل
+الطرفي الحقيقي في
+[`examples/arabic-walkthrough.txt`](examples/arabic-walkthrough.txt).
+
 ### موقع على مستوى المدينة
 
 <div dir="ltr" align="left">
@@ -470,22 +477,27 @@ python3 -m unittest discover -s tests -t . -v
 <div dir="ltr" align="left">
 
 ```text
-serpapi/
-├── README.md                 # النسخة الإنجليزية
-├── README.ar.md              # هذا الملف
-├── VALIDATION.md             # ما تم التحقق منه والأوامر المنفذة ومخرجاتها
-├── .env.example              # قالب مفتاح وهمي
-├── examples/quickstart.py    # مثال على استخدام المكتبة
+SerpApi-Tutorial/
+├── README.md                      # النسخة الإنجليزية
+├── README.ar.md                   # هذا الملف
+├── VALIDATION.md                  # ما تم التحقق منه والأوامر المنفذة ومخرجاتها
+├── LICENSE                        # MIT
+├── .env.example                   # قالب مفتاح وهمي
+├── .github/workflows/ci.yml       # تكامل مستمر دون اتصال على Python 3.12/3.14
+├── examples/
+│   ├── quickstart.py              # مثال على استخدام المكتبة
+│   ├── arabic-walkthrough.md      # مسار عربي عبر hl وgl وlocation
+│   └── arabic-walkthrough.txt     # تسجيل طرفي لذلك المسار
 ├── serpapi_demo/
 │   ├── __init__.py
-│   ├── __main__.py           # python3 -m serpapi_demo
-│   ├── cli.py                # تحليل الوسائط وعرض النتائج
-│   ├── client.py             # بناء الرابط وHTTP والترقيم وإعادة المحاولة
-│   ├── errors.py             # ربط حالات HTTP الموثّقة بالاستثناءات
-│   ├── mock_server.py        # خادم المحاكاة المحلي
-│   └── fixtures/             # مستندات استجابة اصطناعية
+│   ├── __main__.py                # python3 -m serpapi_demo
+│   ├── cli.py                     # تحليل الوسائط وعرض النتائج
+│   ├── client.py                  # بناء الرابط وHTTP والتصفّح وإعادة المحاولة
+│   ├── errors.py                  # ربط حالات HTTP الموثّقة بالاستثناءات
+│   ├── mock_server.py             # خادم المحاكاة المحلي
+│   └── fixtures/                  # مستندات استجابة اصطناعية
 └── tests/
-    ├── test_client.py        # اختبارات وحدات
+    ├── test_client.py             # اختبارات وحدات
     ├── test_client_integration.py
     └── test_cli.py
 ```
