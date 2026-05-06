@@ -1,0 +1,93 @@
+# Terminal recording — Arabic walkthrough (examples/arabic-walkthrough.md)
+# Captured with `script` on 2025-01-06; Python 3.14.10; offline mock only.
+# No API key was present in the environment and no network call was made.
+
+$ python3 -m serpapi_demo "قهوة" --hl ar --gl eg --location "Cairo,Egypt" --dry-run
+Dry run — no HTTP request was made.
+GET https://serpapi.com/search?engine=google&q=%D9%82%D9%87%D9%88%D8%A9&hl=ar&gl=eg&location=Cairo%2CEgypt&device=desktop&api_key=REDACTED
+
+Parameters that would be sent:
+  engine=google
+  q=قهوة
+  hl=ar
+  gl=eg
+  location=Cairo,Egypt
+  device=desktop
+  api_key=REDACTED
+
+API key source: placeholder (dry run)
+Official parameter reference: https://serpapi.com/search-api
+[exit=0]
+
+$ python3 -m serpapi_demo --mock "قهوة" --hl ar --gl eg --location "Cairo,Egypt" --pages 2
+SerpApi Google Search — independent demonstration
+Not an official SerpApi SDK. Official docs: https://serpapi.com/search-api
+Mode: offline mock with synthetic fixtures (no network calls)
+
+Page 1 · start=0 · status=Success · 10 organic result(s)
+  1. القهوة — ويكيبيديا
+     https://example.com/ar/coffee/wikipedia
+     القهوة مشروب يُحضَّر من حبوب البن المحمّصة، وهي بذور ثمار نبات البن.
+  2. دليل تحضير القهوة في المنزل
+     https://example.com/ar/coffee/brewing-guide
+     خطوات عملية لضبط درجة الطحن وحرارة الماء ونسبة القهوة إلى الماء.
+  3. أنواع حبوب البن
+     https://example.com/ar/coffee/bean-varieties
+     تختلف الأرابيكا والروبستا في النكهة ونسبة الكافيين والمناخ المناسب للزراعة.
+  4. الإسبريسو والقهوة المقطّرة
+     https://example.com/ar/coffee/espresso-vs-filter
+     كلتاهما تبدأ من البن المطحون، لكن الضغط والطحن وزمن التلامس تصنع كوبين مختلفين.
+  5. حفظ القهوة طازجة
+     https://example.com/ar/coffee/storage
+     الهواء والضوء والحرارة والرطوبة أربعة عوامل يجب إبعادها عن الحبوب المحمّصة.
+  6. جدول درجات الطحن
+     https://example.com/ar/coffee/grind-size
+     اختر الطحن الخشن للفرنش برس، والمتوسط للقهوة المقطّرة، والناعم للإسبريسو.
+  7. جودة الماء في تحضير القهوة
+     https://example.com/ar/coffee/water-quality
+     تؤثر المعادن الذائبة في الاستخلاص، وقد تُضعف الماء العذب جدًا النكهة.
+  8. القهوة الباردة
+     https://example.com/ar/coffee/cold-brew
+     ينوب الوقت عن الحرارة: انقع طحنًا خشنًا في ماء بارد من 12 إلى 18 ساعة ثم صفِّه.
+  9. طرق إزالة الكافيين
+     https://example.com/ar/coffee/decaf
+     تُزال الكافيين بالمذيبات أو ثاني أكسيد الكربون أو الماء قبل التحميص.
+  10. تذوّق القهوة
+     https://example.com/ar/coffee/cupping
+     التذوّق طريقة موحّدة لمقارنة الرائحة والحموضة والقوام والمذاق المتبقي.
+
+Page 2 · start=10 · status=Success · 3 organic result(s)
+  11. درجات التحميص والنكهة
+     https://example.com/ar/coffee/roast-profiles
+     التحميص الفاتح يحافظ على طابع الأصل، والغامق يضيف نكهات الكراميل والدخان.
+  12. معدات القهوة للمبتدئين
+     https://example.com/ar/coffee/equipment
+     المطحنة أهم من أداة التحضير، لأن انتظام الجزيئات يجعل النتيجة قابلة للتكرار.
+  13. نسبة الكافيين في المشروبات
+     https://example.com/ar/coffee/caffeine
+     تختلف الإسبريسو والقهوة المقطّرة والباردة في حجم الحصة وتركيز الكافيين.
+
+Done: 2 page(s), 13 organic result(s), 13 unique link(s).
+[exit=0]
+
+$ python3 -m serpapi_demo --mock "قهوة" --hl ar --gl eg --pages 2 --json \
+    | python3 -c "import json,sys; d=json.load(sys.stdin); print(d[\"mode\"], [(p[\"start\"], len(p[\"response\"][\"organic_results\"])) for p in d[\"pages\"]], d[\"request_url\"])"
+mock [(0, 10), (10, 3)] http://127.0.0.1:42073/search?engine=google&q=%D9%82%D9%87%D9%88%D8%A9&hl=ar&gl=eg&device=desktop&api_key=REDACTED
+[exit=0]
+
+$ python3 -m serpapi_demo --mock "demo-error-429"
+SerpApi Google Search — independent demonstration
+Not an official SerpApi SDK. Official docs: https://serpapi.com/search-api
+Mode: offline mock with synthetic fixtures (no network calls)
+Error: Your account has run out of searches.
+HTTP status: 429
+Hint: The hourly throughput limit for this key was exceeded, or the account has run out of searches. Retrying only helps in the throughput case; check your plan at https://serpapi.com/plan.
+Error reference: https://serpapi.com/api-status-and-error-codes
+[exit=1]
+
+$ python3 -m serpapi_demo --mock "قهوة" --start 15
+SerpApi Google Search — independent demonstration
+Not an official SerpApi SDK. Official docs: https://serpapi.com/search-api
+Mode: offline mock with synthetic fixtures (no network calls)
+Configuration error: start must be a multiple of 10; the documented page offsets are 0, 10, 20, ...
+[exit=2]

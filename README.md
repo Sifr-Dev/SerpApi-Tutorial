@@ -197,6 +197,12 @@ python3 -m serpapi_demo "قهوة" --hl ar --gl sa --pages 2
 Arabic queries are percent-encoded by `urllib.parse`; the client never
 hand-builds the query string.
 
+A step-by-step Arabic walkthrough — `hl` versus `gl`, `location=Cairo,Egypt`,
+dry-run redaction, the offline mock, the live shape, JSON output and exit
+codes — is in [`examples/arabic-walkthrough.md`](examples/arabic-walkthrough.md),
+with the real terminal capture in
+[`examples/arabic-walkthrough.txt`](examples/arabic-walkthrough.txt).
+
 ### City-level location
 
 ```bash
@@ -392,22 +398,27 @@ Only `engine=google` is implemented. Any mock-only message is prefixed with
 ## Project layout
 
 ```text
-serpapi/
-├── README.md                 # this file
-├── README.ar.md              # Arabic translation
-├── VALIDATION.md             # what was verified, commands run, outputs
-├── .env.example              # placeholder key template
-├── examples/quickstart.py    # library-level example
+SerpApi-Tutorial/
+├── README.md                  # this file
+├── README.ar.md               # Arabic translation
+├── VALIDATION.md              # what was verified, commands run, outputs
+├── LICENSE                    # MIT
+├── .env.example               # placeholder key template
+├── .github/workflows/ci.yml   # Python 3.12/3.14 offline CI
+├── examples/
+│   ├── quickstart.py          # library-level example
+│   ├── arabic-walkthrough.md  # Arabic hl/gl/location walkthrough
+│   └── arabic-walkthrough.txt # terminal recording of that walkthrough
 ├── serpapi_demo/
 │   ├── __init__.py
-│   ├── __main__.py           # python3 -m serpapi_demo
-│   ├── cli.py                # argument parsing and presentation
-│   ├── client.py             # URL building, HTTP, pagination, retries
-│   ├── errors.py             # documented status -> exception mapping
-│   ├── mock_server.py        # offline server
-│   └── fixtures/             # synthetic response documents
+│   ├── __main__.py            # python3 -m serpapi_demo
+│   ├── cli.py                 # argument parsing and presentation
+│   ├── client.py              # URL building, HTTP, pagination, retries
+│   ├── errors.py              # documented status -> exception mapping
+│   ├── mock_server.py         # offline server
+│   └── fixtures/              # synthetic response documents
 └── tests/
-    ├── test_client.py        # unit tests
+    ├── test_client.py         # unit tests
     ├── test_client_integration.py
     └── test_cli.py
 ```
