@@ -421,4 +421,5 @@ All local checks passed:
 - clean clone: tests and mock run passed
 - Arabic walkthrough: recorded with `script`, mock shape and live shape both stated
 - CI workflow: local steps pass on Python 3.14; 3.12 leg covered by GitHub Actions
+- license: MIT (`LICENSE`), same terms as the other Negative repositories
 - secret scan: no key in tracked files or in git history (`git log -p`)
