@@ -254,8 +254,8 @@ $ git grep -nE "([A-Fa-f0-9]{32,}|sk-[A-Za-z0-9]{20,}|api_key=[A-Za-z0-9]{16,})"
 tracked files: no key-like strings
 ```
 
-The same scan was also run directly against the 64-character key that lives in
-the local `.env`, and it matched nothing under version control.
+The same scan was also run directly against the key that lives in the local
+`.env`, and it matched nothing under version control.
 
 - `.env` and `.env.*` are git-ignored; `.env.example` is the only committed
   template. The local `.env` now holds the owner-provided key used for the live
