@@ -3,7 +3,7 @@
 # مسار استخدام عربي: استعلام عربي مع `hl` و`gl` و`location`
 
 > **مستقل:** هذا الملف جزء من عرض مستقل، وليس توثيقًا رسميًا من SerpApi ولا
-> حزمة تطوير رسمية، ولا صلة له بجهة SerpApi. الصفحات الرسمية هي المرجع.
+> حزمة تطوير رسمية، ولا صلة له بـ SerpApi. الصفحات الرسمية هي المرجع.
 
 > **Independent:** this walkthrough belongs to an independent demonstration. It
 > is not official SerpApi documentation and is not an official SDK.
@@ -65,7 +65,7 @@ Official parameter reference: https://serpapi.com/search-api
 
 ما الذي نلاحظه:
 
-- الاستعلام العربي يظهر في الرابط بترميز URL بترميز النسبة المئوية
+- الاستعلام العربي يظهر في الرابط بترميز URL بالنسبة المئوية
   (percent-encoding): `قهوة` → `%D9%82%D9%87%D9%88%D8%A9`، والفاصلة في
   `location` → `%2C`. يبني العميل الرابط عبر `urllib.parse` ولا يجمعه يدويًا.
 - المفتاح يظهر دائمًا بصيغة `api_key=REDACTED`، حتى في وضع التشغيل الجاف
@@ -102,8 +102,8 @@ Page 1 · start=0 · status=Success · 10 organic result(s)
 
 Page 2 · start=10 · status=Success · 3 organic result(s)
   11. درجات التحميص والنكهة
-      https://example.com/ar/coffee/roast-profiles
-      ...
+     https://example.com/ar/coffee/roast-profiles
+     ...
 
 Done: 2 page(s), 13 organic result(s), 13 unique link(s).
 ```
