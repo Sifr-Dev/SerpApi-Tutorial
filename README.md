@@ -1,16 +1,23 @@
-# SerpApi Google Search — Independent Developer Demonstration
+# SerpApi Google Search: an independent demo
 
-A small, runnable integration example for SerpApi's **Google Search Engine
-Results API**, written in Python with the standard library only.
+A small, runnable Python example for the SerpApi **Google Search Engine Results
+API**. Standard library only. It runs offline with a mock server, so you can try
+it without an API key.
 
-> **This is an independent demonstration, not official SerpApi documentation.**
-> It is not affiliated with, endorsed by, or maintained by SerpApi. It is not an
-> official SDK. Behaviour described here was checked against the public docs on
-> **2025-01-06**; the official pages remain the source of truth:
+> Not official SerpApi documentation or an SDK. Not affiliated with SerpApi. The
+> official pages stay the source of truth:
 > [Google Search API](https://serpapi.com/search-api),
 > [Status and Error Codes](https://serpapi.com/api-status-and-error-codes),
 > [Pagination](https://serpapi.com/pagination).
 > "SerpApi" and "Google" are trademarks of their respective owners.
+
+```bash
+git clone https://github.com/Sifr-Dev/SerpApi-Tutorial.git
+cd SerpApi-Tutorial
+python3 -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3
+```
+
+Requires Python 3.9 or newer. A SerpApi key is only needed for live searches.
 
 **Arabic version:** [README.ar.md](README.ar.md)
 
@@ -22,7 +29,7 @@ Results API**, written in Python with the standard library only.
 - [Requirements](#requirements)
 - [Quick start: run it with no API key](#quick-start-run-it-with-no-api-key)
 - [Configuration](#configuration)
-- [Verified request contract](#verified-request-contract)
+- [Request contract](#request-contract)
 - [Usage](#usage)
 - [Response handling](#response-handling)
 - [Pagination](#pagination)
@@ -30,8 +37,8 @@ Results API**, written in Python with the standard library only.
 - [Tests](#tests)
 - [Offline mock scenarios](#offline-mock-scenarios)
 - [Project layout](#project-layout)
-- [Assumptions and limitations](#assumptions-and-limitations)
-- [Live verification / التحقق المباشر](#live-verification)
+- [Limitations](#limitations)
+- [Live run](#live-run)
 - [Official documentation](#official-documentation)
 
 ---
@@ -54,7 +61,7 @@ response are easy to inspect.
 
 ## Requirements
 
-- Python **3.9 or newer** (tested with Python 3.14.10).
+- Python **3.9 or newer**.
 - No third-party packages, no build step, no virtualenv required.
 - For live searches only: a SerpApi account and API key.
 
@@ -144,7 +151,7 @@ set -a; . ./.env; set +a
 | `--json` | off | Print collected responses as one JSON document. |
 | `--endpoint` | `https://serpapi.com/search` | Advanced: proxy or local endpoint override. |
 
-## Verified request contract
+## Request contract
 
 The demo sends exactly one documented endpoint:
 
@@ -401,7 +408,7 @@ Only `engine=google` is implemented. Any mock-only message is prefixed with
 SerpApi-Tutorial/
 ├── README.md                  # this file
 ├── README.ar.md               # Arabic translation
-├── VALIDATION.md              # what was verified, commands run, outputs
+├── VALIDATION.md              # live run notes and outputs
 ├── LICENSE                    # MIT
 ├── .env.example               # placeholder key template
 ├── .github/workflows/ci.yml   # Python 3.12/3.14 offline CI
@@ -423,31 +430,28 @@ SerpApi-Tutorial/
     └── test_cli.py
 ```
 
-## Assumptions and limitations
+## Limitations
 
 - The demo targets the **Google Search** engine only. Other engines have their
   own parameter sets and are out of scope.
 - The mock server is not a simulator of Google or of SerpApi's ranking. It
   returns fixed synthetic documents and a small set of documented errors.
-- The fixture result links use `example.com` on purpose. No live SerpApi
-  response was recorded while the fixtures were written, and no API key was
-  used at that stage; that was superseded by the live run documented under
-  [Live verification](#live-verification). No key is stored in the repository.
+- The fixture result links use `example.com` on purpose; the fixtures are
+  synthetic and no key is stored in the repository.
 - Live calls consume plan searches; cached identical requests are free per the
   docs, which is why `no_cache` defaults to off.
-- SerpApi can change parameters and response fields. This demo pins nothing
-  and should be re-checked against the official docs before production use.
+- SerpApi can change parameters and response fields. Check the official docs
+  before production use.
 - Pagination depth is limited by Google, not by this client.
 - `--endpoint` is an advanced escape hatch for proxies or the local mock; it is
   hidden from `--help` to avoid suggesting alternative production endpoints.
 
 <a id="live-verification"></a>
 
-## Live verification / التحقق المباشر
+## Live run
 
-Run on **2025-01-06** with an owner-provided key. The key exists only in the
-git-ignored `.env`: it is never committed, printed, or written to any other
-file by this demo.
+A live check with a SerpApi key. The key exists only in the git-ignored `.env`:
+it is never committed, printed, or written to any other file by this demo.
 
 ```bash
 set -a; . ./.env; set +a
@@ -455,9 +459,7 @@ python3 -m serpapi_demo "Arabic developer community Egypt" \
   --hl ar --gl eg --location "Cairo,Egypt" --pages 2 --json
 ```
 
-Observed:
-
-- 2 pages, at offsets `start=0` and `start=10`.
+The run returned 2 pages, at offsets `start=0` and `start=10`.
 - `search_metadata.status` was `Success` on both pages.
 - 19 organic results and 19 unique links.
 - `serpapi_pagination.next` was present on both pages, so `--pages 2` stopped
@@ -471,7 +473,7 @@ Observed:
   reproducible path; live calls consume plan quota, while cached identical
   requests are free per the docs.
 
-**بالعربية:** نُفّذ الاستدعاء نفسه في 2025-01-06 بالمعاملات
+**بالعربية:** نُفّذ الاستدعاء نفسه بالمعاملات
 `--hl ar --gl eg --location 'Cairo,Egypt'` والاستعلام
 `"Arabic developer community Egypt"` عبر `--pages 2`؛ وقد أسفر عن صفحتين عند
 الإزاحتين `start=0` و`start=10`، و`status=Success` في كلتيهما، و19 نتيجة عضوية
