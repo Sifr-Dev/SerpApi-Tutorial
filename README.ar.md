@@ -75,8 +75,8 @@ python3 -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3
 ## البدء السريع: التشغيل دون مفتاح API
 
 يتضمن المستودع خادم محاكاة محليًا وبيانات استجابة ثابتة (fixtures)، لذلك
-يعمل مسار العميل كاملًا — بناء الطلب، والتنقّل بين الصفحات، وتحليل الاستجابة، ومعالجة
-الأخطاء — دون اتصال بالشبكة.
+يعمل مسار العميل كاملًا (بناء الطلب، والتنقّل بين الصفحات، وتحليل الاستجابة، ومعالجة
+الأخطاء) دون اتصال بالشبكة.
 
 <div dir="ltr" align="left">
 
@@ -160,7 +160,7 @@ set -a; . ./.env; set +a
 
 | الخيار | الافتراضي | المعنى |
 | --- | --- | --- |
-| `query` (موضعي) | — | يُرسل كـ `q`، إلزامي ويجب ألا يكون فارغًا. |
+| `query` (موضعي) | لا ينطبق | يُرسل كـ `q`، إلزامي ويجب ألا يكون فارغًا. |
 | `--api-key` | `$SERPAPI_API_KEY` | يتجاوز متغيّر البيئة. |
 | `--hl` | يُحذف | رمز لغة Google، مثل `en` أو `en-gb` أو `ar`. |
 | `--gl` | يُحذف | رمز دولة Google، مثل `us` أو `uk` أو `sa`. |
@@ -251,9 +251,9 @@ python3 -m serpapi_demo "قهوة" --hl ar --gl sa --pages 2
 ولا يبني العميل سلسلة
 الاستعلام يدويًا.
 
-يوجد مسار عربي كامل خطوة بخطوة — الفرق بين `hl` و`gl`، و`location=Cairo,Egypt`،
-وإخفاء المفتاح في وضع التشغيل الجاف (dry-run)، وخادم المحاكاة، والشكل الحقيقي،
-ومخرجات JSON، ورموز الخروج — في
+يوجد مسار عربي كامل خطوة بخطوة (الفرق بين `hl` و`gl`، و`location=Cairo,Egypt`،
+وإخفاء المفتاح في وضع التشغيل الجاف، وخادم المحاكاة، والشكل الحقيقي، ومخرجات
+JSON، ورموز الخروج) في
 [`examples/arabic-walkthrough.md`](examples/arabic-walkthrough.md)، والتسجيل
 الطرفي الحقيقي في
 [`examples/arabic-walkthrough.txt`](examples/arabic-walkthrough.txt).
@@ -560,30 +560,16 @@ python3 -m serpapi_demo "Arabic developer community Egypt" \
   القابل للتكرار؛ والاستدعاءات الحقيقية تستهلك من حصة الخطة، بينما الطلبات
   المتطابقة المخزَّنة مؤقتًا مجانية وفق الوثائق.
 
-<div dir="ltr" align="left">
-
-**In English:** the same call with the same key
-(`--hl ar --gl eg --location 'Cairo,Egypt'`, query
-"Arabic developer community Egypt", `--pages 2`). It returned 2 pages at
-offsets `start=0` and `start=10`, `status=Success` on both, 19 organic results
-and 19 unique links, and `serpapi_pagination.next` on both pages. The printed
-`request_url` carried `api_key=REDACTED`, and the key was never written outside
-the git-ignored `.env`. A separate direct request with the same parameters
-returned HTTP `200`, `status=Success`, 9 organic results and 8 top-level
-response keys. The offline mock and tests remain the default, reproducible path.
-
-</div>
-
 ## الوثائق الرسمية
 
-- مرجع Google Search API — <https://serpapi.com/search-api>
-- الحالات ورموز الأخطاء — <https://serpapi.com/api-status-and-error-codes>
-- تصفّح صفحات النتائج — <https://serpapi.com/pagination>
-- Locations API — <https://serpapi.com/locations-api>
-- دول Google المدعومة (`gl`) — <https://serpapi.com/google-countries>
-- لغات Google المدعومة (`hl`) — <https://serpapi.com/google-languages>
-- الخطط والحصص — <https://serpapi.com/plan>
-- إدارة مفتاح API — <https://serpapi.com/manage-api-key>
+- مرجع Google Search API: <https://serpapi.com/search-api>
+- الحالات ورموز الأخطاء: <https://serpapi.com/api-status-and-error-codes>
+- تصفّح صفحات النتائج: <https://serpapi.com/pagination>
+- Locations API: <https://serpapi.com/locations-api>
+- دول Google المدعومة (`gl`): <https://serpapi.com/google-countries>
+- لغات Google المدعومة (`hl`): <https://serpapi.com/google-languages>
+- الخطط والحصص: <https://serpapi.com/plan>
+- إدارة مفتاح API: <https://serpapi.com/manage-api-key>
 
 ---
 
