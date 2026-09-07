@@ -116,7 +116,7 @@ def _one_line(text: Any, width: int = 120) -> str:
 
 
 def _print_dry_run(client: SerpApiClient, args: argparse.Namespace, key_source: str) -> None:
-    print("Dry run — no HTTP request was made.")
+    print("Dry run · no HTTP request was made.")
     print(f"GET {client.redacted_url(args.query, start=args.start)}")
     print("")
     print("Parameters that would be sent:")
@@ -190,7 +190,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return 0
 
         if not args.json:
-            print("SerpApi Google Search — independent demonstration")
+            print("SerpApi Google Search · independent demonstration")
             print("Not an official SerpApi SDK. Official docs: " + DOCS_URL)
             if args.mock:
                 print("Mode: offline mock with synthetic fixtures (no network calls)")

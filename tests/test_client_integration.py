@@ -119,7 +119,7 @@ class MockBackedTest(unittest.TestCase):
     def test_transient_server_error_recovers_on_retry(self) -> None:
         client = self.make_client(retries=2)
         payload = client.search("demo-flaky")
-        self.assertEqual(payload["organic_results"][0]["title"], "Coffee — Wikipedia")
+        self.assertEqual(payload["organic_results"][0]["title"], "Coffee - Wikipedia")
         self.assertEqual(len(self.server.requests), 2)
 
     def test_transport_error_is_retried_then_succeeds(self) -> None:
