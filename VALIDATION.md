@@ -43,7 +43,7 @@ $ echo $?
 0
 ```
 
-## Live run
+## Live run (recorded 2025-01-06)
 
 ```console
 $ set -a; . ./.env; set +a
@@ -84,7 +84,7 @@ $ echo $?
 ```console
 $ python3 -m serpapi_demo "coffee" --hl en --gl us \
     --location "Austin,Texas,United States" --start 10 --dry-run
-Dry run — no HTTP request was made.
+Dry run · no HTTP request was made.
 GET https://serpapi.com/search?engine=google&q=coffee&hl=en&gl=us&location=Austin%2CTexas%2CUnited+States&device=desktop&start=10&api_key=REDACTED
 ```
 
