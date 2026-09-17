@@ -8,8 +8,8 @@
 > **Independent:** this walkthrough belongs to an independent demonstration. It
 > is not official SerpApi documentation and is not an official SDK.
 
-الهدف: تتبّع استعلام عربي واحد من البداية إلى النهاية — بناء الطلب، والتحقق
-منه دون اتصال، وتشغيله على خادم المحاكاة، ثم على الواجهة الحقيقية — مع توضيح
+الهدف: تتبّع استعلام عربي واحد من البداية إلى النهاية: بناء الطلب، والتحقق
+منه دون اتصال، وتشغيله على خادم المحاكاة، ثم على الواجهة الحقيقية، مع توضيح
 أثر كل من `hl` و`gl` و`location`. جميع الأوامر أدناه نُفّذت فعليًا، ومخرجاتها
 محفوظة في [`examples/arabic-walkthrough.txt`](arabic-walkthrough.txt)، وهو
 تسجيل طرفي حقيقي أُنشئ بالأمر `script` وليس صورة.
@@ -40,12 +40,12 @@ python3 -m serpapi_demo "قهوة" --hl ar --gl eg --location "Cairo,Egypt" --dr
 
 </div>
 
-المخرجات المتوقعة:
+المخرجات:
 
 <div dir="ltr" align="left">
 
 ```text
-Dry run — no HTTP request was made.
+Dry run · no HTTP request was made.
 GET https://serpapi.com/search?engine=google&q=%D9%82%D9%87%D9%88%D8%A9&hl=ar&gl=eg&location=Cairo%2CEgypt&device=desktop&api_key=REDACTED
 
 Parameters that would be sent:
@@ -86,24 +86,26 @@ python3 -m serpapi_demo --mock "قهوة" --hl ar --gl eg --location "Cairo,Egyp
 
 </div>
 
-شكل المخرجات المتوقع (البيانات اصطناعية، وروابطها تشير إلى `example.com`):
+شكل المخرجات (البيانات اصطناعية، وروابطها تشير إلى `example.com`):
 
 <div dir="ltr" align="left">
 
 ```text
-SerpApi Google Search — independent demonstration
+SerpApi Google Search · independent demonstration
 Not an official SerpApi SDK. Official docs: https://serpapi.com/search-api
 Mode: offline mock with synthetic fixtures (no network calls)
 
 Page 1 · start=0 · status=Success · 10 organic result(s)
-  1. القهوة — ويكيبيديا
+  1. القهوة - ويكيبيديا
      https://example.com/ar/coffee/wikipedia
-     ...
+     القهوة مشروب يُحضَّر من حبوب البن المحمّصة، وهي بذور ثمار نبات البن.
+  ...
 
 Page 2 · start=10 · status=Success · 3 organic result(s)
   11. درجات التحميص والنكهة
      https://example.com/ar/coffee/roast-profiles
-     ...
+     التحميص الفاتح يحافظ على طابع الأصل، والغامق يضيف نكهات الكراميل والدخان.
+  ...
 
 Done: 2 page(s), 13 organic result(s), 13 unique link(s).
 ```
@@ -160,7 +162,7 @@ python3 -m serpapi_demo --mock "قهوة" --hl ar --gl eg --pages 2 --json \
 <div dir="ltr" align="left">
 
 ```text
-mock [(0, 10), (10, 3)] http://127.0.0.1:42073/search?engine=google&q=%D9%82%D9%87%D9%88%D8%A9&hl=ar&gl=eg&device=desktop&api_key=REDACTED
+mock [(0, 10), (10, 3)] http://127.0.0.1:45045/search?engine=google&q=%D9%82%D9%87%D9%88%D8%A9&hl=ar&gl=eg&device=desktop&api_key=REDACTED
 ```
 
 </div>
