@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/brand/product.svg" alt="SerpApi" width="64" height="64"></p>
+
 # SerpApi Google Search: an independent demo
 
 A small, runnable Python example for the SerpApi **Google Search Engine Results
@@ -559,6 +561,12 @@ SerpApi-Tutorial/
 - API key management: <https://serpapi.com/manage-api-key>
 
 ---
+
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/serpapi-tutorial/">SerpApi</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
+
+## License
+
+MIT. See [LICENSE](LICENSE).
 
 Provided as-is for evaluation and demonstration, without warranty. This
 repository is independent of SerpApi and is not an official integration.
