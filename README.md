@@ -181,7 +181,8 @@ pagination. `serpapi_demo/errors.py` holds the documented status mapping.
 
 ## Requirements
 
-- Python **3.9 or newer**.
+- Python **3.9 or newer**. CI runs the suite on 3.9, 3.10, 3.11, 3.12, 3.13
+  and 3.14, so this range is exercised rather than merely claimed.
 - No third-party packages, no build step, no virtualenv required.
 - For live searches only: a SerpApi account and API key.
 
@@ -514,7 +515,7 @@ SerpApi-Tutorial/
 ├── VALIDATION.md              # test, mock and live-run record
 ├── LICENSE                    # MIT
 ├── .env.example               # placeholder key template
-├── .github/workflows/ci.yml   # Python 3.12/3.14 offline CI
+├── .github/workflows/ci.yml   # Python 3.9-3.14 offline CI
 ├── examples/
 │   ├── quickstart.py          # library-level example
 │   ├── arabic-walkthrough.md  # Arabic hl/gl/location walkthrough
