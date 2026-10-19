@@ -3,6 +3,34 @@
 Notes from running the demo, the offline suite and one live search. Results are
 copied from the commands below.
 
+## Supported versions
+
+Both READMEs claim Python 3.9 or newer. The package uses no syntax or
+standard-library feature newer than 3.9, and CI runs the suite on 3.9, 3.10,
+3.11, 3.12, 3.13 and 3.14. The same commands were run locally on every version
+before that matrix was written (`uv` only supplies the older interpreters; the
+project itself still needs nothing beyond the standard library):
+
+```console
+$ for v in 3.9 3.10 3.11 3.12 3.13 3.14; do
+    py=$(uv python find "$v")
+    printf '%s: ' "$v"
+    "$py" -m unittest discover -s tests -t . 2>&1 | tail -n 1 | tr -d '\n'
+    printf ' / '
+    "$py" -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3 | tail -n 1
+  done
+3.9: OK / Done: 3 page(s), 23 organic result(s), 23 unique link(s).
+3.10: OK / Done: 3 page(s), 23 organic result(s), 23 unique link(s).
+3.11: OK / Done: 3 page(s), 23 organic result(s), 23 unique link(s).
+3.12: OK / Done: 3 page(s), 23 organic result(s), 23 unique link(s).
+3.13: OK / Done: 3 page(s), 23 organic result(s), 23 unique link(s).
+3.14: OK / Done: 3 page(s), 23 organic result(s), 23 unique link(s).
+```
+
+Each interpreter ran 32 tests with `OK`. `python3 -m compileall -q serpapi_demo
+tests examples` also passed on all six. The transcripts below were captured on
+Python 3.14.10.
+
 ## Test suite
 
 ```console
