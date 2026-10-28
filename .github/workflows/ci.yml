@@ -16,7 +16,9 @@ concurrency:
 jobs:
   test:
     name: Python ${{ matrix.python-version }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    # 3.9 is supported by the code but actions/python-versions publishes no
+    # 26.04 build for it, so the runner stays on 24.04 where all six resolve.
     strategy:
       fail-fast: false
       matrix:
