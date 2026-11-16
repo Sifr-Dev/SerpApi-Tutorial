@@ -1,0 +1,623 @@
+{
+  "name": "serpkit contract",
+  "version": 1,
+  "note": "Language neutral. A runner reads this file, drives its own client, and reports pass or fail per case. Assertion paths address the outcome object every runner produces: http_status, headers, body, error_kind, retry_after_seconds.",
+  "error_kinds": {
+    "ok": "2xx",
+    "bad_request": "400",
+    "invalid_key": "401",
+    "not_found": "404 or 410 (410 means an archived search expired)",
+    "rate_limited": "429",
+    "server_error": "5xx",
+    "transport": "no HTTP response at all"
+  },
+  "setup": {
+    "control": {
+      "reset": true,
+      "rate_limit_after": 0,
+      "latency_ms": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "search.first_page",
+      "title": "the first page of organic results",
+      "request": {
+        "method": "GET",
+        "path": "/search.json",
+        "query": {
+          "engine": "google",
+          "q": "coffee auckland",
+          "api_key": "test-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 200
+          },
+          {
+            "path": "$.error_kind",
+            "eq": "ok"
+          },
+          {
+            "path": "$.headers.content-type",
+            "contains": "application/json"
+          },
+          {
+            "path": "$.body.search_metadata.status",
+            "eq": "Success"
+          },
+          {
+            "path": "$.body.organic_results",
+            "length": 10
+          },
+          {
+            "path": "$.body.organic_results[0].position",
+            "eq": 1
+          },
+          {
+            "path": "$.body.organic_results[9].position",
+            "eq": 10
+          },
+          {
+            "path": "$.body.organic_results[0].link",
+            "matches": "^https://"
+          },
+          {
+            "path": "$.body.pagination.next",
+            "exists": true
+          },
+          {
+            "path": "$.body.pagination.previous",
+            "eq": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "search.second_page",
+      "title": "the second page starts at position 11 and has a previous link",
+      "request": {
+        "method": "GET",
+        "path": "/search.json",
+        "query": {
+          "engine": "google",
+          "q": "coffee auckland",
+          "start": 10,
+          "api_key": "test-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 200
+          },
+          {
+            "path": "$.body.organic_results",
+            "length": 10
+          },
+          {
+            "path": "$.body.organic_results[0].position",
+            "eq": 11
+          },
+          {
+            "path": "$.body.pagination.previous",
+            "exists": true
+          },
+          {
+            "path": "$.body.pagination.next",
+            "eq": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "search.beyond_last_page",
+      "title": "a start past the last result is an empty page with a previous link, not an error",
+      "request": {
+        "method": "GET",
+        "path": "/search.json",
+        "query": {
+          "engine": "google",
+          "q": "coffee auckland",
+          "start": 30,
+          "api_key": "test-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 200
+          },
+          {
+            "path": "$.body.organic_results",
+            "length": 0
+          },
+          {
+            "path": "$.body.pagination.previous",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "search.arabic_query",
+      "title": "a non ASCII query survives the round trip",
+      "request": {
+        "method": "GET",
+        "path": "/search.json",
+        "query": {
+          "engine": "google",
+          "q": "مقاهي القاهرة",
+          "api_key": "test-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 200
+          },
+          {
+            "path": "$.body.search_information.query_displayed",
+            "eq": "مقاهي القاهرة"
+          },
+          {
+            "path": "$.body.organic_results",
+            "length": 5
+          },
+          {
+            "path": "$.body.organic_results[0].title",
+            "contains": "القاهرة"
+          }
+        ]
+      }
+    },
+    {
+      "id": "search.google_light",
+      "title": "the lighter engine is accepted",
+      "request": {
+        "method": "GET",
+        "path": "/search.json",
+        "query": {
+          "engine": "google_light",
+          "q": "coffee auckland",
+          "api_key": "test-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 200
+          },
+          {
+            "path": "$.body.organic_results",
+            "length": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "search.no_results",
+      "title": "a query with no results answers 200 with a top level error key, and that is not a failure",
+      "request": {
+        "method": "GET",
+        "path": "/search.json",
+        "query": {
+          "engine": "google",
+          "q": "zzz no such query",
+          "api_key": "test-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 200
+          },
+          {
+            "path": "$.error_kind",
+            "eq": "ok"
+          },
+          {
+            "path": "$.body.error",
+            "contains": "hasn't returned any results"
+          },
+          {
+            "path": "$.body.organic_results",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "error.missing_key",
+      "title": "a request without an api_key is rejected",
+      "request": {
+        "method": "GET",
+        "path": "/search.json",
+        "query": {
+          "q": "coffee auckland"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 401
+          },
+          {
+            "path": "$.error_kind",
+            "eq": "invalid_key"
+          },
+          {
+            "path": "$.body.error",
+            "contains": "Invalid API key"
+          }
+        ]
+      }
+    },
+    {
+      "id": "error.invalid_key",
+      "title": "a malformed api_key is rejected the same way as a missing one",
+      "request": {
+        "method": "GET",
+        "path": "/search.json",
+        "query": {
+          "q": "coffee auckland",
+          "api_key": "bad-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 401
+          },
+          {
+            "path": "$.error_kind",
+            "eq": "invalid_key"
+          },
+          {
+            "path": "$.body.error",
+            "contains": "Invalid API key"
+          }
+        ]
+      }
+    },
+    {
+      "id": "error.missing_query",
+      "title": "a search without q is a bad request",
+      "request": {
+        "method": "GET",
+        "path": "/search.json",
+        "query": {
+          "engine": "google",
+          "api_key": "test-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 400
+          },
+          {
+            "path": "$.error_kind",
+            "eq": "bad_request"
+          },
+          {
+            "path": "$.body.error",
+            "contains": "`q`"
+          }
+        ]
+      }
+    },
+    {
+      "id": "error.unknown_engine",
+      "title": "an engine that is not supported is a bad request that names it",
+      "request": {
+        "method": "GET",
+        "path": "/search.json",
+        "query": {
+          "engine": "bing_news",
+          "q": "coffee",
+          "api_key": "test-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 400
+          },
+          {
+            "path": "$.body.error",
+            "contains": "bing_news"
+          }
+        ]
+      }
+    },
+    {
+      "id": "error.invalid_start",
+      "title": "start must be a non negative multiple of ten",
+      "request": {
+        "method": "GET",
+        "path": "/search.json",
+        "query": {
+          "engine": "google",
+          "q": "coffee auckland",
+          "start": 25,
+          "api_key": "test-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 400
+          },
+          {
+            "path": "$.error_kind",
+            "eq": "bad_request"
+          },
+          {
+            "path": "$.body.error",
+            "contains": "start"
+          }
+        ]
+      }
+    },
+    {
+      "id": "error.rate_limited",
+      "title": "the third request with the same key is rate limited and says when to retry",
+      "setup": {
+        "control": {
+          "reset": true,
+          "rate_limit_after": 2
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/search.json",
+        "query": {
+          "engine": "google",
+          "q": "coffee auckland",
+          "api_key": "rate-limited-key"
+        }
+      },
+      "attempts": 3,
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 429
+          },
+          {
+            "path": "$.error_kind",
+            "eq": "rate_limited"
+          },
+          {
+            "path": "$.retry_after_seconds",
+            "eq": 60
+          },
+          {
+            "path": "$.body.error",
+            "contains": "run out of searches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "archive.by_id",
+      "title": "a recorded search is available from the archive by id",
+      "request": {
+        "method": "GET",
+        "path": "/search_archive.json",
+        "query": {
+          "search_id": "6a1f2c9d4e8b7a3c5d1e0f92",
+          "api_key": "test-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 200
+          },
+          {
+            "path": "$.body.search_metadata.id",
+            "eq": "6a1f2c9d4e8b7a3c5d1e0f92"
+          },
+          {
+            "path": "$.body.organic_results",
+            "length": 10
+          },
+          {
+            "path": "$.body.organic_results[0].position",
+            "eq": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "archive.by_resource",
+      "title": "the same search is reachable at the json_endpoint the search reported",
+      "request": {
+        "method": "GET",
+        "path": "/searches/6a1f2c9d4e8b7a3c5d1e0f92.json",
+        "query": {
+          "api_key": "test-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 200
+          },
+          {
+            "path": "$.body.search_metadata.id",
+            "eq": "6a1f2c9d4e8b7a3c5d1e0f92"
+          }
+        ]
+      }
+    },
+    {
+      "id": "archive.unknown_id",
+      "title": "an id that was never recorded is a 404 with an error body",
+      "request": {
+        "method": "GET",
+        "path": "/search_archive.json",
+        "query": {
+          "search_id": "000000000000000000000000",
+          "api_key": "test-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 404
+          },
+          {
+            "path": "$.error_kind",
+            "eq": "not_found"
+          },
+          {
+            "path": "$.body.error",
+            "contains": "Search ID not found"
+          }
+        ]
+      }
+    },
+    {
+      "id": "archive.missing_id",
+      "title": "the archive endpoint requires a search_id",
+      "request": {
+        "method": "GET",
+        "path": "/search_archive.json",
+        "query": {
+          "api_key": "test-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 400
+          },
+          {
+            "path": "$.error_kind",
+            "eq": "bad_request"
+          },
+          {
+            "path": "$.body.error",
+            "contains": "search_id"
+          }
+        ]
+      }
+    },
+    {
+      "id": "links.json_endpoint",
+      "title": "the json_endpoint a search reports is on the host that answered",
+      "request": {
+        "method": "GET",
+        "path": "/search.json",
+        "query": {
+          "engine": "google",
+          "q": "coffee auckland",
+          "api_key": "test-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.body.search_metadata.json_endpoint",
+            "matches": "^http://[^/]+/searches/[0-9a-f]{24}\\.json$"
+          },
+          {
+            "path": "$.body.pagination.next",
+            "matches": "^http://[^/]+/search\\.json\\?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pagination.follow_next",
+      "title": "following the next link reaches page two and its positions continue",
+      "kind": "pagination",
+      "request": {
+        "method": "GET",
+        "path": "/search.json",
+        "query": {
+          "engine": "google",
+          "q": "coffee auckland",
+          "api_key": "test-key"
+        }
+      },
+      "max_pages": 2,
+      "expect": {
+        "assert": [
+          {
+            "path": "$.pages",
+            "eq": 2
+          },
+          {
+            "path": "$.positions",
+            "length": 20
+          },
+          {
+            "path": "$.positions[0]",
+            "eq": 1
+          },
+          {
+            "path": "$.positions[10]",
+            "eq": 11
+          },
+          {
+            "path": "$.positions[19]",
+            "eq": 20
+          },
+          {
+            "path": "$.error_kind",
+            "eq": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "id": "archive.expired_id",
+      "title": "an archived search that has expired answers 410, which the contract treats as not_found",
+      "request": {
+        "method": "GET",
+        "path": "/search_archive.json",
+        "query": {
+          "search_id": "expired000000000000000000",
+          "api_key": "test-key"
+        }
+      },
+      "expect": {
+        "assert": [
+          {
+            "path": "$.http_status",
+            "eq": 410
+          },
+          {
+            "path": "$.error_kind",
+            "eq": "not_found"
+          },
+          {
+            "path": "$.body.error",
+            "contains": "expired"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "error": "Invalid `start` parameter. It must be a non negative multiple of 10."
+}
