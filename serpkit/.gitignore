@@ -1,0 +1,7 @@
+node_modules/
+runners/typescript/dist/
+runners/rust/target/
+runners/csharp/bin/
+runners/csharp/obj/
+__pycache__/
+*.pyc

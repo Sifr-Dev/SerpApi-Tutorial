@@ -1,0 +1,50 @@
+{
+  "note": "Each mutant is a deliberately broken client. A mutant is caught when the runner exits non zero and the named case appears among the failures. A mutant that passes means the spec does not test that behaviour.",
+  "mutants": [
+    {
+      "name": "double-encode",
+      "breaks": "percent encoding applied exactly once",
+      "expect_fail": [
+        "search.arabic_query"
+      ]
+    },
+    {
+      "name": "pagination-offset",
+      "breaks": "following pagination.next instead of rebuilding the query",
+      "expect_fail": [
+        "pagination.follow_next"
+      ]
+    },
+    {
+      "name": "error-as-results",
+      "breaks": "classifying a non 2xx response as success",
+      "expect_fail": [
+        "error.missing_key",
+        "error.invalid_key",
+        "error.rate_limited"
+      ]
+    },
+    {
+      "name": "no-retry-after",
+      "breaks": "reading the Retry-After header",
+      "expect_fail": [
+        "error.rate_limited"
+      ]
+    },
+    {
+      "name": "truncate-results",
+      "breaks": "returning every organic result",
+      "expect_fail": [
+        "search.first_page",
+        "search.second_page"
+      ]
+    },
+    {
+      "name": "error-key-raises",
+      "breaks": "treating a 200 response with a top level error key as a failure",
+      "expect_fail": [
+        "search.no_results"
+      ]
+    }
+  ]
+}
