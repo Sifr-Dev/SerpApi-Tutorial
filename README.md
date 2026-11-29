@@ -31,6 +31,7 @@ Results API**, written in Python with the standard library only.
 - [Offline mock scenarios](#offline-mock-scenarios)
 - [Project layout](#project-layout)
 - [Assumptions and limitations](#assumptions-and-limitations)
+- [Live verification / التحقق المباشر](#live-verification)
 - [Official documentation](#official-documentation)
 
 ---
@@ -418,7 +419,9 @@ serpapi/
 - The mock server is not a simulator of Google or of SerpApi's ranking. It
   returns fixed synthetic documents and a small set of documented errors.
 - The fixture result links use `example.com` on purpose. No live SerpApi
-  response was recorded, and no API key was used while building this demo.
+  response was recorded while the fixtures were written, and no API key was
+  used at that stage; that was superseded by the live run documented under
+  [Live verification](#live-verification). No key is stored in the repository.
 - Live calls consume plan searches; cached identical requests are free per the
   docs, which is why `no_cache` defaults to off.
 - SerpApi can change parameters and response fields. This demo pins nothing
@@ -426,6 +429,47 @@ serpapi/
 - Pagination depth is limited by Google, not by this client.
 - `--endpoint` is an advanced escape hatch for proxies or the local mock; it is
   hidden from `--help` to avoid suggesting alternative production endpoints.
+
+<a id="live-verification"></a>
+
+## Live verification / التحقق المباشر
+
+Run on **2026-11-29** with an owner-provided key. The key exists only in the
+git-ignored `.env`: it is never committed, printed, or written to any other
+file by this demo.
+
+```bash
+set -a; . ./.env; set +a
+python3 -m serpapi_demo "Arabic developer community Egypt" \
+  --hl ar --gl eg --location "Cairo,Egypt" --pages 2 --json
+```
+
+Observed:
+
+- 2 pages, at offsets `start=0` and `start=10`.
+- `search_metadata.status` was `Success` on both pages.
+- 19 organic results and 19 unique links.
+- `serpapi_pagination.next` was present on both pages, so `--pages 2` stopped
+  exactly where it was told to.
+- The printed `request_url` contained `api_key=REDACTED`, and the JSON output
+  file contained no key.
+- A separate direct request with the same parameters returned HTTP `200`,
+  `status=Success`, 9 organic results and 8 top-level response keys.
+- The live response itself is not committed: it contains live result data and
+  search IDs. The offline mock and the test suite remain the default,
+  reproducible path; live calls consume plan quota, while cached identical
+  requests are free per the docs.
+
+**بالعربية:** نُفّذ الاستدعاء نفسه في 2026-11-29 بالمعاملات
+`--hl ar --gl eg --location 'Cairo,Egypt'` والاستعلام
+`"Arabic developer community Egypt"` عبر `--pages 2`؛ وقد أسفر عن صفحتين عند
+الإزاحتين `start=0` و`start=10`، و`status=Success` في كلتيهما، و19 نتيجة عضوية
+و19 رابطًا فريدًا، مع `serpapi_pagination.next` في الصفحتين. طُبع
+`api_key=REDACTED` في `request_url`، ولم يحتوِ ملف المخرجات على المفتاح، ولم
+يُحفظ المفتاح على القرص خارج ملف `.env` المستبعد من Git. واستدعاء مباشر إضافي
+بالمعاملات نفسها أعاد HTTP `200` مع `status=Success` و9 نتائج عضوية و8 مفاتيح
+في مستوى الاستجابة الأعلى. ويبقى خادم المحاكاة والاختبارات دون اتصال هو المسار
+الافتراضي القابل للتكرار.
 
 ## Official documentation
 
@@ -443,7 +487,3 @@ serpapi/
 Provided as-is for evaluation and demonstration, without warranty. This
 repository is independent of SerpApi and is not an official integration.
 
-
-## Live verification / التحقق المباشر
-
-- A live API run with an owner-provided key was executed on 2026-11-29 (2 pages, 19 organic results, `status=Success`); the key is stored only in the git-ignored `.env` and redacted in all output. Offline mock/test remains the default path.
