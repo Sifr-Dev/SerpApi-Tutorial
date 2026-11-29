@@ -3,10 +3,11 @@
 Independent SerpApi Google Search demonstration — evidence of what was checked,
 how, and what was **not** verified.
 
-- **Date:** 2026-11-29
+- **Date:** 2026-11-29 (audit pass: 2026-11-30)
 - **Environment:** Linux, Python 3.14.10, git 2.56.1
 - **API key used:** owner-provided, stored only in the git-ignored `.env`, never committed or printed
 - **Live API requests made:** 2 paginated demo requests (`start=0`, `start=10`) plus 1 direct verification request
+- **CI:** GitHub Actions, Python 3.12 and 3.14, offline suite only
 - **Official docs re-checked:** yes (URLs and findings below)
 
 ---
@@ -121,7 +122,7 @@ Arabic titles and snippets are printed correctly; `hl=ar` and `gl=sa` are
 present in the recorded request parameters.
 
 
-### 3.x Live API run (real key, 2026-11-29)
+### 3.5 Live API run (real key, 2026-11-29)
 
 Command (the key is read from the git-ignored `.env`; it is redacted in all output):
 
@@ -143,7 +144,7 @@ Observed result:
 
 This replaces the earlier "no live API call was made" limitation. Live calls consume plan quota; all offline tests and the mock server remain the default, reproducible path. The real response is not committed (it contains live result data and IDs); the redacted CLI JSON was used only for verification.
 
-### 3.5 Offline proof in an isolated network namespace
+### 3.6 Offline proof in an isolated network namespace
 
 The mock run was repeated with no external network interface:
 
@@ -158,7 +159,7 @@ $ echo $?
 Only loopback is enabled; the run succeeds, which confirms that the demo path
 does not depend on internet access.
 
-### 3.6 Documented error path
+### 3.7 Documented error path
 
 ```console
 $ python3 -m serpapi_demo --mock "demo-error-429"
@@ -183,7 +184,7 @@ HTTP status: 403
 ...
 ```
 
-### 3.7 Dry run (no request, key redacted)
+### 3.8 Dry run (no request, key redacted)
 
 ```console
 $ python3 -m serpapi_demo "coffee" --hl en --gl us \
@@ -205,7 +206,7 @@ API key source: placeholder (dry run)
 Official parameter reference: https://serpapi.com/search-api
 ```
 
-### 3.8 JSON mode
+### 3.9 JSON mode
 
 ```console
 $ python3 -m serpapi_demo --mock "coffee" --json --pages 1 | python3 -c \
@@ -215,7 +216,7 @@ pages: 1 results: 10 url: http://127.0.0.1:46621/search?engine=google&q=coffee&d
 
 The ephemeral port varies per run.
 
-### 3.9 Bilingual parity
+### 3.10 Bilingual parity
 
 Command sets extracted from both READMEs, with translated trailing comments
 removed:
@@ -230,7 +231,7 @@ def cmds(p):
 en, ar = cmds("README.md"), cmds("README.ar.md")
 print("identical command set:", en == ar, "| count:", len(en))
 PY
-identical command set: True | count: 14
+identical command set: True | count: 15
 ```
 
 Both files also contain the same option table, parameter table, status table,
@@ -239,33 +240,33 @@ is Arabic; identifiers, commands, paths and technical terms remain LTR. The
 Arabic document is wrapped in an RTL container, with each fenced code block in
 an explicit LTR container.
 
-### 3.10 Secret and repository hygiene
-
-```console
-$ grep -RInE "([A-Fa-f0-9]{32,}|sk-[A-Za-z0-9]{20,}|api_key=[A-Za-z0-9]{16,})" \
-    --exclude-dir=.git --exclude-dir=__pycache__ .
-no key-like strings found
-
-$ test -e .env && echo "unexpected .env exists" || echo "no .env present"
-no .env present
-```
+### 3.11 Secret and repository hygiene
 
 ```console
 $ git check-ignore -v .env
 .gitignore:2:.env	.env
+
+$ git ls-files --error-unmatch .env
+error: pathspec '.env' did not match any file(s) known to git
 
 $ git grep -nE "([A-Fa-f0-9]{32,}|sk-[A-Za-z0-9]{20,}|api_key=[A-Za-z0-9]{16,})" \
     || echo "tracked files: no key-like strings"
 tracked files: no key-like strings
 ```
 
-- `.env` and `.env.*` are git-ignored (`.env.example` is the only template).
+The same scan was also run directly against the 64-character key that lives in
+the local `.env`, and it matched nothing under version control.
+
+- `.env` and `.env.*` are git-ignored; `.env.example` is the only committed
+  template. The local `.env` now holds the owner-provided key used for the live
+  run in §3.5, so the working tree is not key-free by design — the *history*
+  is: `.env` has never been tracked.
 - `api_key` is placed only in the outbound request URL; dry-run and JSON mode
   use `REDACTED`.
 - Tests assert the fixtures never echo the key
   (`test_fixtures_never_echo_the_api_key`) and the CLI never prints it.
 
-### 3.11 Clean-clone reproducibility
+### 3.12 Clean-clone reproducibility
 
 The committed tree was cloned to a fresh directory and exercised there:
 
@@ -282,7 +283,7 @@ Done: 3 page(s), 23 organic result(s), 23 unique link(s).
 
 No untracked files, environment variables or pre-existing bytecode were needed.
 
-### 3.12 Library-level example
+### 3.13 Library-level example
 
 ```console
 $ python3 examples/quickstart.py
@@ -305,14 +306,86 @@ start=10 status=Success
 The script selects the live endpoint only when `SERPAPI_API_KEY` is present; it
 was verified in offline mode.
 
+### 3.14 CI workflow (Python 3.12 and 3.14)
+
+`.github/workflows/ci.yml` runs on every push to `master`, on pull requests and
+on demand. The matrix is `3.12` and `3.14` (`actions/setup-python@v5`); the
+project has no third-party dependencies, so nothing is installed or pinned.
+
+The same steps were executed locally on Python 3.14.10 before pushing:
+
+```console
+$ python3 -V
+Python 3.14.10
+
+$ python3 -m compileall -q serpapi_demo tests examples
+$ echo $?
+0
+
+$ python3 -m unittest discover -s tests -t .
+Ran 32 tests in 10.063s
+
+OK
+
+$ python3 -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3 | tail -n 1
+Done: 3 page(s), 23 organic result(s), 23 unique link(s).
+```
+
+Python 3.12 is not installed on the build host; that leg of the matrix is
+verified by the workflow run on GitHub, not locally.
+
+### 3.15 Arabic walkthrough recording
+
+`examples/arabic-walkthrough.md` documents the Arabic use case, and
+`examples/arabic-walkthrough.txt` is its terminal capture, produced with
+`script` (text, not an image):
+
+```console
+$ script -q -e -c 'bash /tmp/opencode/arabic-walkthrough.sh' \
+    /tmp/opencode/arabic-walkthrough.raw.txt
+$ python3 - <<'PY'   # strip CRs and the `script` header/footer
+...
+PY
+```
+
+Recorded steps and results:
+
+```console
+$ python3 -m serpapi_demo "قهوة" --hl ar --gl eg --location "Cairo,Egypt" --dry-run
+GET https://serpapi.com/search?engine=google&q=%D9%82%D9%87%D9%88%D8%A9&hl=ar&gl=eg&location=Cairo%2CEgypt&device=desktop&api_key=REDACTED
+
+$ python3 -m serpapi_demo --mock "قهوة" --hl ar --gl eg --location "Cairo,Egypt" --pages 2
+Page 1 · start=0 · status=Success · 10 organic result(s)
+Page 2 · start=10 · status=Success · 3 organic result(s)
+Done: 2 page(s), 13 organic result(s), 13 unique link(s).
+[exit=0]
+
+$ python3 -m serpapi_demo --mock "demo-error-429"
+Error: Your account has run out of searches.
+[exit=1]
+
+$ python3 -m serpapi_demo --mock "قهوة" --start 15
+Configuration error: start must be a multiple of 10; the documented page offsets are 0, 10, 20, ...
+[exit=2]
+```
+
+The walkthrough states the mock shape (13 synthetic results) and the live shape
+from §3.5 (19 organic results) separately, so the two are not confused. It also
+records that the mock ignores `location` (it only keys off `hl` and `start`) and
+returns the Arabic fixture set for any query, which is why the document labels
+the data as synthetic.
+
 ---
 
 ## 4. Assumptions and gaps
 
-1. **No live call was made.** There was no API key in the environment, so real
-   HTTP responses, plan quotas and live ranking behaviour were not exercised.
-   The implementation is verified against the documented contract and the local
-   mock only.
+1. **Live coverage is narrow.** When the demo was first assembled there was no
+   API key in the environment, so the implementation was verified against the
+   documented contract and the local mock only; that statement was true then and
+   is superseded by the live run in §3.5 (one Arabic/Egypt query, 2 pages, 19
+   organic results, plus one direct request). Real HTTP error paths (`429`,
+   `5xx`), quota exhaustion, and other engines or locations remain unexercised
+   against the live API.
 2. **Fixtures are synthetic.** Titles, snippets and `example.com` links were
    written by hand using documented field names. They are not recorded SerpApi
    data and do not represent Google rankings.
@@ -343,7 +416,9 @@ All local checks passed:
 - offline network-namespace run: passed
 - documented error demos: exit `1` with the expected messages
 - dry-run redaction: verified
-- bilingual command parity: `14/14`
+- bilingual command parity: `15/15`
 - library example: passed offline
 - clean clone: tests and mock run passed
-- secret scan: clean
+- Arabic walkthrough: recorded with `script`, mock shape and live shape both stated
+- CI workflow: local steps pass on Python 3.14; 3.12 leg covered by GitHub Actions
+- secret scan: no key in tracked files or in git history (`git log -p`)
