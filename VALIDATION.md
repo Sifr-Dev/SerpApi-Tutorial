@@ -259,6 +259,29 @@ Done: 3 page(s), 23 organic result(s), 23 unique link(s).
 
 No untracked files, environment variables or pre-existing bytecode were needed.
 
+### 3.12 Library-level example
+
+```console
+$ python3 examples/quickstart.py
+Mode: offline mock (set SERPAPI_API_KEY to run live)
+
+start=0 status=Success
+  1. Coffee — Wikipedia
+     https://example.com/coffee/wikipedia
+  2. How to brew coffee at home
+     https://example.com/coffee/brewing-guide
+  3. Coffee bean varieties explained
+     https://example.com/coffee/bean-varieties
+
+start=10 status=Success
+  11. Coffee cupping: how to taste
+     https://example.com/coffee/cupping
+  ...
+```
+
+The script selects the live endpoint only when `SERPAPI_API_KEY` is present; it
+was verified in offline mode.
+
 ---
 
 ## 4. Assumptions and gaps
@@ -298,5 +321,6 @@ All local checks passed:
 - documented error demos: exit `1` with the expected messages
 - dry-run redaction: verified
 - bilingual command parity: `13/13`
+- library example: passed offline
 - clean clone: tests and mock run passed
 - secret scan: clean
