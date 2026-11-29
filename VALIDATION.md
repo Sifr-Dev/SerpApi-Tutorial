@@ -227,11 +227,37 @@ $ test -e .env && echo "unexpected .env exists" || echo "no .env present"
 no .env present
 ```
 
+```console
+$ git check-ignore -v .env
+.gitignore:2:.env	.env
+
+$ git grep -nE "([A-Fa-f0-9]{32,}|sk-[A-Za-z0-9]{20,}|api_key=[A-Za-z0-9]{16,})" \
+    || echo "tracked files: no key-like strings"
+tracked files: no key-like strings
+```
+
 - `.env` and `.env.*` are git-ignored (`.env.example` is the only template).
 - `api_key` is placed only in the outbound request URL; dry-run and JSON mode
   use `REDACTED`.
 - Tests assert the fixtures never echo the key
   (`test_fixtures_never_echo_the_api_key`) and the CLI never prints it.
+
+### 3.11 Clean-clone reproducibility
+
+The committed tree was cloned to a fresh directory and exercised there:
+
+```console
+$ git clone -q . /tmp/opencode/serpapi-clean
+$ cd /tmp/opencode/serpapi-clean
+$ python3 -m unittest discover -s tests -t .
+Ran 32 tests in 10.053s
+
+OK
+$ python3 -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3 | tail -1
+Done: 3 page(s), 23 organic result(s), 23 unique link(s).
+```
+
+No untracked files, environment variables or pre-existing bytecode were needed.
 
 ---
 
@@ -272,4 +298,5 @@ All local checks passed:
 - documented error demos: exit `1` with the expected messages
 - dry-run redaction: verified
 - bilingual command parity: `13/13`
+- clean clone: tests and mock run passed
 - secret scan: clean
