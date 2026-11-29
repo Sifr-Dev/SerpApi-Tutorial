@@ -74,7 +74,8 @@ SerpApi، مكتوب بلغة Python وباستخدام المكتبة القي�
 <div dir="ltr" align="left">
 
 ```bash
-cd ~/Workspaces/negative-application/serpapi
+git clone https://github.com/Sifr-Dev/SerpApi-Tutorial.git
+cd SerpApi-Tutorial
 python3 -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3
 ```
 
