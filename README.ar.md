@@ -27,8 +27,9 @@ python3 -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3
 ## المحتويات
 
 - ما الذي يوضحه هذا المشروع
+- ما ليس هذا المشروع
 - المتطلبات
-- البدء السريع: التشغيل دون مفتاح API
+- الاستخدام بمفتاح حقيقي
 - الإعدادات
 - عقد الطلب
 - الاستخدام
@@ -39,7 +40,6 @@ python3 -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3
 - سيناريوهات خادم المحاكاة
 - بنية المشروع
 - القيود
-- التشغيل المباشر
 - الوثائق الرسمية
 
 > ملاحظة: مخرجات سطر الأوامر تبقى بالإنجليزية لأنها أداة تقنية موجهة
@@ -65,6 +65,23 @@ python3 -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3
 - عدم طباعة مفتاح API أو حفظه على القرص.
 
 يبقى الكود قريبًا من صيغة الطلب والاستجابة كي يسهل فحصهما.
+`serpapi_demo/client.py` مسؤول عن بناء الرابط وHTTP وإعادة المحاولة وتصفّح
+الصفحات، و`serpapi_demo/errors.py` عن ربط الحالات الموثّقة بالاستثناءات،
+و`serpapi_demo/mock_server.py` عن خادم البيانات المحلي.
+
+## ما ليس هذا المشروع
+
+- ليس حزمة تطوير رسمية من SerpApi، ولا مشروعًا معتمدًا منها.
+- ليس كاشطًا (scraper) لـ Google نفسه. كل طلب يذهب إلى نقطة نهاية SerpApi
+  الموثّقة.
+- ليس محاكيًا لترتيب Google. يعيد خادم المحاكاة مستندات اصطناعية ثابتة تغطي
+  الحقول والحالات الموثّقة.
+- ليس عميلًا كاملًا لكل محركات SerpApi أو معاملاتها. ينفّذ معاملات Google
+  Search المذكورة أدناه فقط.
+- ليس وسيلة لتجاوز عمق نتائج Google. تشير الوثائق إلى أن المتاح فعليًا بضع
+  مئات من النتائج، ولا يحاول العرض تجاوز ذلك.
+- ليس تبعية إنتاجية. تعامله كمرجع للقراءة، وانسخ منه ما تتحقق منه مقابل
+  الوثائق الرسمية الحالية.
 
 ## المتطلبات
 
@@ -88,33 +105,97 @@ python3 -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3
 
 </div>
 
-الشكل المتوقع للمخرجات (محتوى البيانات اصطناعي، والروابط تشير إلى
-`example.com`):
+هذه مخرجات حقيقية للأمر نفسه على Python 3.14.10 مقابل البيانات المرفقة. العناوين
+والمقتطفات اصطناعية، والروابط تشير إلى `example.com`:
 
 <div dir="ltr" align="left">
 
 ```text
-SerpApi Google Search — independent demonstration
+SerpApi Google Search · independent demonstration
 Not an official SerpApi SDK. Official docs: https://serpapi.com/search-api
 Mode: offline mock with synthetic fixtures (no network calls)
 
 Page 1 · start=0 · status=Success · 10 organic result(s)
-  1. Coffee — Wikipedia
+  1. Coffee - Wikipedia
      https://example.com/coffee/wikipedia
-     Coffee is a brewed beverage prepared from roasted coffee beans, ...
+     Coffee is a brewed beverage prepared from roasted coffee beans, the seeds of berries from certain Coffea species.
+  2. How to brew coffee at home
+     https://example.com/coffee/brewing-guide
+     A step-by-step guide to grind size, water temperature and brew ratio for filter coffee.
+  3. Coffee bean varieties explained
+     https://example.com/coffee/bean-varieties
+     Arabica and robusta differ in flavour, caffeine content and the climate they grow in.
+  4. Espresso vs. filter coffee
+     https://example.com/coffee/espresso-vs-filter
+     Both start with ground coffee; pressure, grind and contact time produce very different cups.
+  5. A short history of coffee
+     https://example.com/coffee/history
+     From Ethiopian highlands to Ottoman coffee houses and the modern specialty movement.
+  6. Coffee storage: keep it fresh
+     https://example.com/coffee/storage
+     Air, light, heat and moisture are the four things to keep away from roasted beans.
+  7. Grind size chart
+     https://example.com/coffee/grind-size
+     Match the grind to the brewer: coarse for French press, medium for drip, fine for espresso.
+  8. Coffee and water quality
+     https://example.com/coffee/water-quality
+     Mineral content changes extraction; very soft or heavily chlorinated water flattens flavour.
+  9. Cold brew basics
+     https://example.com/coffee/cold-brew
+     Time replaces heat: steep coarse grounds in cold water for 12 to 18 hours, then filter.
+  10. Decaffeination methods
+     https://example.com/coffee/decaf
+     Solvent, CO2 and water-process decaffeination remove caffeine before roasting.
 
 Page 2 · start=10 · status=Success · 10 organic result(s)
-  ...
+  11. Coffee cupping: how to taste
+     https://example.com/coffee/cupping
+     Cupping is a standardised way to compare aroma, acidity, body and aftertaste.
+  12. Milk and coffee pairings
+     https://example.com/coffee/milk
+     Steamed, textured microfoam behaves differently from cold milk in espresso drinks.
+  13. Roast profiles and flavour
+     https://example.com/coffee/roast-profiles
+     Lighter roasts keep origin character; darker roasts add caramel and smoky notes.
+  14. Single origin or blend?
+     https://example.com/coffee/single-origin-blend
+     Single origins highlight a place; blends aim for balance and consistency.
+  15. Coffee equipment for beginners
+     https://example.com/coffee/equipment
+     A grinder matters more than the brewer: consistent particles make repeatable cups.
+  16. Caffeine content by drink
+     https://example.com/coffee/caffeine
+     Espresso, drip and cold brew differ in serving size as well as concentration.
+  17. Water temperature and extraction
+     https://example.com/coffee/temperature
+     Most filter recipes sit between 90 and 96 degrees Celsius; hotter is not always better.
+  18. Recycling coffee grounds
+     https://example.com/coffee/grounds-reuse
+     Used grounds can be composted or used as a mild abrasive around the home.
+  19. Coffee in the office
+     https://example.com/coffee/office
+     Batch brewing, cleaning routines and a simple grinder keep workplace coffee drinkable.
+  20. Understanding acidity
+     https://example.com/coffee/acidity
+     Bright acidity is a flavour sensation, not the same thing as a low pH.
 
 Page 3 · start=20 · status=Success · 3 organic result(s)
-  ...
+  21. Coffee glossary
+     https://example.com/coffee/glossary
+     Common terms from extraction and body to crema and channeling, defined briefly.
+  22. Buying beans: a checklist
+     https://example.com/coffee/buying-checklist
+     Check the roast date, origin information and whether the bag lists a process.
+  23. Troubleshooting bitter coffee
+     https://example.com/coffee/bitter
+     Over-extraction, water that is too hot and an uneven grind are common causes.
 
 Done: 3 page(s), 23 organic result(s), 23 unique link(s).
 ```
 
 </div>
 
-مخرجات عربية عبر المسار نفسه:
+المخرجات العربية نفسها عبر المسار نفسه:
 
 <div dir="ltr" align="left">
 
@@ -122,10 +203,114 @@ Done: 3 page(s), 23 organic result(s), 23 unique link(s).
 python3 -m serpapi_demo --mock "قهوة" --hl ar --gl sa --pages 5
 ```
 
+```text
+SerpApi Google Search · independent demonstration
+Not an official SerpApi SDK. Official docs: https://serpapi.com/search-api
+Mode: offline mock with synthetic fixtures (no network calls)
+
+Page 1 · start=0 · status=Success · 10 organic result(s)
+  1. القهوة - ويكيبيديا
+     https://example.com/ar/coffee/wikipedia
+     القهوة مشروب يُحضَّر من حبوب البن المحمّصة، وهي بذور ثمار نبات البن.
+  2. دليل تحضير القهوة في المنزل
+     https://example.com/ar/coffee/brewing-guide
+     خطوات عملية لضبط درجة الطحن وحرارة الماء ونسبة القهوة إلى الماء.
+  3. أنواع حبوب البن
+     https://example.com/ar/coffee/bean-varieties
+     تختلف الأرابيكا والروبستا في النكهة ونسبة الكافيين والمناخ المناسب للزراعة.
+  4. الإسبريسو والقهوة المقطّرة
+     https://example.com/ar/coffee/espresso-vs-filter
+     كلتاهما تبدأ من البن المطحون، لكن الضغط والطحن وزمن التلامس تصنع كوبين مختلفين.
+  5. حفظ القهوة طازجة
+     https://example.com/ar/coffee/storage
+     الهواء والضوء والحرارة والرطوبة أربعة عوامل يجب إبعادها عن الحبوب المحمّصة.
+  6. جدول درجات الطحن
+     https://example.com/ar/coffee/grind-size
+     اختر الطحن الخشن للفرنش برس، والمتوسط للقهوة المقطّرة، والناعم للإسبريسو.
+  7. جودة الماء في تحضير القهوة
+     https://example.com/ar/coffee/water-quality
+     تؤثر المعادن الذائبة في الاستخلاص، وقد تُضعف الماء العذب جدًا النكهة.
+  8. القهوة الباردة
+     https://example.com/ar/coffee/cold-brew
+     ينوب الوقت عن الحرارة: انقع طحنًا خشنًا في ماء بارد من 12 إلى 18 ساعة ثم صفِّه.
+  9. طرق إزالة الكافيين
+     https://example.com/ar/coffee/decaf
+     تُزال الكافيين بالمذيبات أو ثاني أكسيد الكربون أو الماء قبل التحميص.
+  10. تذوّق القهوة
+     https://example.com/ar/coffee/cupping
+     التذوّق طريقة موحّدة لمقارنة الرائحة والحموضة والقوام والمذاق المتبقي.
+
+Page 2 · start=10 · status=Success · 3 organic result(s)
+  11. درجات التحميص والنكهة
+     https://example.com/ar/coffee/roast-profiles
+     التحميص الفاتح يحافظ على طابع الأصل، والغامق يضيف نكهات الكراميل والدخان.
+  12. معدات القهوة للمبتدئين
+     https://example.com/ar/coffee/equipment
+     المطحنة أهم من أداة التحضير، لأن انتظام الجزيئات يجعل النتيجة قابلة للتكرار.
+  13. نسبة الكافيين في المشروبات
+     https://example.com/ar/coffee/caffeine
+     تختلف الإسبريسو والقهوة المقطّرة والباردة في حجم الحصة وتركيز الكافيين.
+
+Done: 2 page(s), 13 organic result(s), 13 unique link(s).
+```
+
 </div>
 
-رمز الخروج `0` يعني نجاح جمع الصفحات. فشل API موثّق يعيد `1`، وخطأ إعداد
-محلي يعيد `2`.
+يتوقف التشغيل العربي بعد صفحتين لأن الصفحة الثانية لا تحمل
+`serpapi_pagination.next`، فيبلغ 13 نتيجة عضوية و13 رابطًا فريدًا.
+
+رمز الخروج `0` يعني نجاح جمع الصفحات المطلوبة. فشل API موثّق يعيد `1`، وخطأ
+إعداد محلي يعيد `2`.
+
+## الاستخدام بمفتاح حقيقي
+
+المسار دون اتصال هو الافتراضي ولا يحتاج مفتاحًا. لإرسال طلب حقيقي، صدّر المفتاح
+وشغّل الأمر دون `--mock`:
+
+<div dir="ltr" align="left">
+
+```bash
+export SERPAPI_API_KEY="your_serpapi_api_key_here"
+python3 -m serpapi_demo "coffee" --hl en --gl us
+```
+
+</div>
+
+ما الذي يحدث:
+
+1. يقرأ `SERPAPI_API_KEY` وقت التشغيل، أو يأخذ `--api-key` بديلًا عنه.
+2. يبني `GET https://serpapi.com/search` مع `engine=google` و`q` و`hl` و`gl`
+   و`device` والمفتاح في `api_key`.
+3. يرسل طلبًا واحدًا لكل صفحة عبر `urllib.request`.
+4. يفحص حالة HTTP ثم `search_metadata.status` ثم يطبع النتائج العضوية.
+
+كل طلب غير مخزّن يستهلك من حصة الخطة. توثّق SerpApi أن الطلبات المتطابقة تبقى
+مجانية لمدة ساعة عبر ذاكرتها المؤقتة، ولهذا يكون `no_cache` معطلًا افتراضيًا.
+افحص الرابط المخفي قبل صرف الحصة:
+
+<div dir="ltr" align="left">
+
+```bash
+python3 -m serpapi_demo "coffee" --hl en --gl us --dry-run
+```
+
+</div>
+
+لا يكتب هذا العرض المفتاح على القرص، ولا يضمّه إلى رسائل الاستثناءات، ويطبع
+`api_key=REDACTED` في وضع التشغيل الجاف ومخرجات JSON. ملف `.env` مستثنى من
+git، لكن العرض لا يحمّله تلقائيًا؛ حمّله بنفسك إن رغبت:
+
+<div dir="ltr" align="left">
+
+```bash
+set -a; . ./.env; set +a
+```
+
+</div>
+
+لا ينفّذ هذا الدليل طلبًا حقيقيًا، ولا تفعل ذلك الاختبارات ولا CI. هناك تشغيل
+حقيقي مسجّل بتاريخ 2026-11-29 في [VALIDATION.md](VALIDATION.md)، وهو سجل وليس
+خطوة قابلة للتكرار.
 
 ## الإعدادات
 
@@ -217,24 +402,13 @@ python3 -m serpapi_demo "coffee" \
 <div dir="ltr" align="left">
 
 ```text
-Dry run — no HTTP request was made.
+Dry run · no HTTP request was made.
 GET https://serpapi.com/search?engine=google&q=coffee&hl=en&gl=us&location=Austin%2CTexas%2CUnited+States&device=desktop&start=10&api_key=REDACTED
 ```
 
 </div>
 
 ## الاستخدام
-
-### استعلام حقيقي مباشر
-
-<div dir="ltr" align="left">
-
-```bash
-export SERPAPI_API_KEY="your_serpapi_api_key_here"
-python3 -m serpapi_demo "coffee" --hl en --gl us
-```
-
-</div>
 
 ### بحث عربي موجّه جغرافيًا
 
@@ -357,7 +531,7 @@ for start, payload in client.paginate("coffee", pages=2):
   "organic_results": [
     {
       "position": 1,
-      "title": "Coffee — Wikipedia",
+      "title": "Coffee - Wikipedia",
       "link": "https://example.com/coffee/wikipedia",
       "displayed_link": "example.com › coffee › wikipedia",
       "snippet": "Coffee is a brewed beverage prepared from roasted coffee beans...",
@@ -478,6 +652,12 @@ python3 -m unittest discover -s tests -t . -v
 المحرك الوحيد المنفذ هو `engine=google`. وكل رسالة خاصة بالمحاكاة تبدأ
 بـ `Mock server:` كي لا تُفهم على أنها استجابة رسمية من SerpApi.
 
+يعيد خادم المحاكاة المجموعة نفسها من البيانات مهما كانت `device` أو
+`google_domain` أو `no_cache`؛ فهو يسجّل هذه المعاملات وتتحقق منها الاختبارات،
+لكنها لا تغيّر جسم الاستجابة. أما استجابة SerpApi الحقيقية فتحمل بيانات نتائج
+حقيقية و`search_metadata.id` وحقول توقيت وروابط تصفّح لا تحاكيها البيانات
+المرفقة.
+
 ## بنية المشروع
 
 <div dir="ltr" align="left">
@@ -525,40 +705,6 @@ SerpApi-Tutorial/
 - عمق تصفّح صفحات النتائج محدود من Google، وليس من هذا العميل.
 - `--endpoint` خيار متقدم لبروكسي/وسيط (proxy) أو للمحاكاة المحلية، وهو مخفي من
   `--help` لتجنب الإيحاء بنقاط نهاية إنتاجية بديلة.
-
-<a id="live-verification"></a>
-
-## التشغيل المباشر
-
-استدعاء حقيقي إلى SerpApi بمفتاح. المفتاح موجود فقط في ملف `.env` المستبعد من
-Git، ولا يُرفع إلى المستودع ولا يُطبع في المخرجات ولا يُحفظ على القرص في أي ملف
-آخر.
-
-<div dir="ltr" align="left">
-
-```bash
-set -a; . ./.env; set +a
-python3 -m serpapi_demo "Arabic developer community Egypt" \
-  --hl ar --gl eg --location "Cairo,Egypt" --pages 2 --json
-```
-
-</div>
-
-النتائج:
-
-- صفحتان عند الإزاحتين `start=0` و`start=10`، و`search_metadata.status` بقيمة
-  `Success` في كلتيهما.
-- 19 نتيجة عضوية و19 رابطًا فريدًا.
-- `serpapi_pagination.next` موجود في الصفحتين، لذلك توقف `--pages 2` عند
-  الصفحة الثانية كما طُلب.
-- احتوى `request_url` المطبوع على `api_key=REDACTED`، ولم يحتوِ ملف مخرجات
-  JSON على المفتاح.
-- استدعاء مباشر إضافي بالمعاملات نفسها أعاد HTTP `200` مع `status=Success`
-  و9 نتائج عضوية و8 مفاتيح في مستوى الاستجابة الأعلى.
-- الاستجابة الحقيقية غير مرفوعة إلى المستودع لأنها تحتوي بيانات نتائج ومعرّفات
-  بحث حقيقية. ويبقى خادم المحاكاة والاختبارات دون اتصال هو المسار الافتراضي
-  القابل للتكرار؛ والاستدعاءات الحقيقية تستهلك من حصة الخطة، بينما الطلبات
-  المتطابقة المخزَّنة مؤقتًا مجانية وفق الوثائق.
 
 ## الوثائق الرسمية
 

@@ -1,15 +1,19 @@
 # SerpApi Google Search: an independent demo
 
 A small, runnable Python example for the SerpApi **Google Search Engine Results
-API**. Standard library only. It runs offline with a mock server, so you can try
-it without an API key.
+API**. Standard library only. It runs offline against a bundled mock server, so
+you can try the whole client path without an API key.
 
-> Not official SerpApi documentation or an SDK. Not affiliated with SerpApi. The
-> official pages stay the source of truth:
+**Arabic version:** [README.ar.md](README.ar.md)
+
+> **What this is not:** official SerpApi documentation, an SDK, or an
+> affiliated project. The official pages stay the source of truth:
 > [Google Search API](https://serpapi.com/search-api),
 > [Status and Error Codes](https://serpapi.com/api-status-and-error-codes),
 > [Pagination](https://serpapi.com/pagination).
 > "SerpApi" and "Google" are trademarks of their respective owners.
+
+## Quick start
 
 ```bash
 git clone https://github.com/Sifr-Dev/SerpApi-Tutorial.git
@@ -17,17 +21,118 @@ cd SerpApi-Tutorial
 python3 -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3
 ```
 
-Requires Python 3.9 or newer. A SerpApi key is only needed for live searches.
+No API key, no network access and no third-party packages are needed. The mock
+server binds `127.0.0.1` on an ephemeral port, answers the request, and stops
+when the command exits.
 
-**Arabic version:** [README.ar.md](README.ar.md)
+### Real output
 
----
+The transcript below is the actual output of the command above, captured on
+Python 3.14.10 against the bundled fixtures. The result titles and snippets are
+synthetic and the links point at `example.com`.
+
+```text
+SerpApi Google Search · independent demonstration
+Not an official SerpApi SDK. Official docs: https://serpapi.com/search-api
+Mode: offline mock with synthetic fixtures (no network calls)
+
+Page 1 · start=0 · status=Success · 10 organic result(s)
+  1. Coffee - Wikipedia
+     https://example.com/coffee/wikipedia
+     Coffee is a brewed beverage prepared from roasted coffee beans, the seeds of berries from certain Coffea species.
+  2. How to brew coffee at home
+     https://example.com/coffee/brewing-guide
+     A step-by-step guide to grind size, water temperature and brew ratio for filter coffee.
+  3. Coffee bean varieties explained
+     https://example.com/coffee/bean-varieties
+     Arabica and robusta differ in flavour, caffeine content and the climate they grow in.
+  4. Espresso vs. filter coffee
+     https://example.com/coffee/espresso-vs-filter
+     Both start with ground coffee; pressure, grind and contact time produce very different cups.
+  5. A short history of coffee
+     https://example.com/coffee/history
+     From Ethiopian highlands to Ottoman coffee houses and the modern specialty movement.
+  6. Coffee storage: keep it fresh
+     https://example.com/coffee/storage
+     Air, light, heat and moisture are the four things to keep away from roasted beans.
+  7. Grind size chart
+     https://example.com/coffee/grind-size
+     Match the grind to the brewer: coarse for French press, medium for drip, fine for espresso.
+  8. Coffee and water quality
+     https://example.com/coffee/water-quality
+     Mineral content changes extraction; very soft or heavily chlorinated water flattens flavour.
+  9. Cold brew basics
+     https://example.com/coffee/cold-brew
+     Time replaces heat: steep coarse grounds in cold water for 12 to 18 hours, then filter.
+  10. Decaffeination methods
+     https://example.com/coffee/decaf
+     Solvent, CO2 and water-process decaffeination remove caffeine before roasting.
+
+Page 2 · start=10 · status=Success · 10 organic result(s)
+  11. Coffee cupping: how to taste
+     https://example.com/coffee/cupping
+     Cupping is a standardised way to compare aroma, acidity, body and aftertaste.
+  12. Milk and coffee pairings
+     https://example.com/coffee/milk
+     Steamed, textured microfoam behaves differently from cold milk in espresso drinks.
+  13. Roast profiles and flavour
+     https://example.com/coffee/roast-profiles
+     Lighter roasts keep origin character; darker roasts add caramel and smoky notes.
+  14. Single origin or blend?
+     https://example.com/coffee/single-origin-blend
+     Single origins highlight a place; blends aim for balance and consistency.
+  15. Coffee equipment for beginners
+     https://example.com/coffee/equipment
+     A grinder matters more than the brewer: consistent particles make repeatable cups.
+  16. Caffeine content by drink
+     https://example.com/coffee/caffeine
+     Espresso, drip and cold brew differ in serving size as well as concentration.
+  17. Water temperature and extraction
+     https://example.com/coffee/temperature
+     Most filter recipes sit between 90 and 96 degrees Celsius; hotter is not always better.
+  18. Recycling coffee grounds
+     https://example.com/coffee/grounds-reuse
+     Used grounds can be composted or used as a mild abrasive around the home.
+  19. Coffee in the office
+     https://example.com/coffee/office
+     Batch brewing, cleaning routines and a simple grinder keep workplace coffee drinkable.
+  20. Understanding acidity
+     https://example.com/coffee/acidity
+     Bright acidity is a flavour sensation, not the same thing as a low pH.
+
+Page 3 · start=20 · status=Success · 3 organic result(s)
+  21. Coffee glossary
+     https://example.com/coffee/glossary
+     Common terms from extraction and body to crema and channeling, defined briefly.
+  22. Buying beans: a checklist
+     https://example.com/coffee/buying-checklist
+     Check the roast date, origin information and whether the bag lists a process.
+  23. Troubleshooting bitter coffee
+     https://example.com/coffee/bitter
+     Over-extraction, water that is too hot and an uneven grind are common causes.
+
+Done: 3 page(s), 23 organic result(s), 23 unique link(s).
+```
+
+The same code path with Arabic results:
+
+```bash
+python3 -m serpapi_demo --mock "قهوة" --hl ar --gl sa --pages 5
+```
+
+The Arabic run stops after two pages because the second fixture has no
+`serpapi_pagination.next`. It reports 13 organic results and 13 unique links.
+The full Arabic transcript is in [README.ar.md](README.ar.md).
+
+Exit codes: `0` means the requested pages were retrieved, `1` means a documented
+API failure, and `2` means a local configuration error.
 
 ## Contents
 
-- [What this demonstrates](#what-this-demonstrates)
+- [What it demonstrates](#what-it-demonstrates)
+- [What it is not](#what-it-is-not)
 - [Requirements](#requirements)
-- [Quick start: run it with no API key](#quick-start-run-it-with-no-api-key)
+- [Using a real key](#using-a-real-key)
 - [Configuration](#configuration)
 - [Request contract](#request-contract)
 - [Usage](#usage)
@@ -38,14 +143,11 @@ Requires Python 3.9 or newer. A SerpApi key is only needed for live searches.
 - [Offline mock scenarios](#offline-mock-scenarios)
 - [Project layout](#project-layout)
 - [Limitations](#limitations)
-- [Live run](#live-run)
 - [Official documentation](#official-documentation)
 
----
+## What it demonstrates
 
-## What this demonstrates
-
-- `GET https://serpapi.com/search` with `engine=google` and a required `q`.
+- `GET https://serpapi.com/search` with `engine=google` and the required `q`.
 - Localization with `hl` (language) and `gl` (country).
 - A city-level `location` string, plus `device`, `google_domain` and `no_cache`.
 - `start`-based pagination in documented steps of 10.
@@ -54,10 +156,26 @@ Requires Python 3.9 or newer. A SerpApi key is only needed for live searches.
 - Detecting a `200 OK` response whose `search_metadata.status` is `Error`.
 - Treating a `Success` response with zero organic results as empty, not failed.
 - Retrying only transient statuses, with exponential backoff and `Retry-After`.
-- Never printing or persisting the API key.
+- Never printing, persisting or logging the API key.
 
-The code intentionally stays close to the wire format so the request and the
-response are easy to inspect.
+The code stays close to the wire format so the request and the response are easy
+to inspect. `serpapi_demo/client.py` holds URL building, HTTP, retries and
+pagination. `serpapi_demo/errors.py` holds the documented status mapping.
+`serpapi_demo/mock_server.py` is the offline fixture server.
+
+## What it is not
+
+- Not an official SerpApi SDK, and not endorsed by SerpApi.
+- Not a scraper of Google itself. Every request goes to the documented SerpApi
+  endpoint.
+- Not a simulator of Google ranking. The mock returns fixed synthetic documents
+  that exercise documented fields and statuses.
+- Not a complete client for every SerpApi engine or parameter. It implements the
+  Google Search parameters listed below and nothing outside them.
+- Not a way around Google's result depth. The documentation notes that only a
+  few hundred results are reachable, and this demo does not try to exceed that.
+- Not a production dependency. Treat it as a reading reference and copy the
+  parts you verify against the current official docs.
 
 ## Requirements
 
@@ -65,76 +183,60 @@ response are easy to inspect.
 - No third-party packages, no build step, no virtualenv required.
 - For live searches only: a SerpApi account and API key.
 
-## Quick start: run it with no API key
+## Using a real key
 
-The repository bundles a local mock server and synthetic fixtures, so the full
-client path — request building, pagination, parsing and error handling — runs
-offline.
-
-```bash
-git clone https://github.com/Sifr-Dev/SerpApi-Tutorial.git
-cd SerpApi-Tutorial
-python3 -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3
-```
-
-Expected shape of the output (fixture content is synthetic, links point at
-`example.com`):
-
-```text
-SerpApi Google Search — independent demonstration
-Not an official SerpApi SDK. Official docs: https://serpapi.com/search-api
-Mode: offline mock with synthetic fixtures (no network calls)
-
-Page 1 · start=0 · status=Success · 10 organic result(s)
-  1. Coffee — Wikipedia
-     https://example.com/coffee/wikipedia
-     Coffee is a brewed beverage prepared from roasted coffee beans, ...
-
-Page 2 · start=10 · status=Success · 10 organic result(s)
-  ...
-
-Page 3 · start=20 · status=Success · 3 organic result(s)
-  ...
-
-Done: 3 page(s), 23 organic result(s), 23 unique link(s).
-```
-
-Arabic output through the same code path:
-
-```bash
-python3 -m serpapi_demo --mock "قهوة" --hl ar --gl sa --pages 5
-```
-
-Exit code `0` means the collected pages were retrieved successfully. A
-documented API failure exits `1`; a local configuration error exits `2`.
-
-## Configuration
-
-### Environment variable
-
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `SERPAPI_API_KEY` | For live searches | SerpApi private key. Read at runtime; never written to disk by this demo. |
+The offline path is the default and needs no key. To send a live request, export
+the key and omit `--mock`:
 
 ```bash
 export SERPAPI_API_KEY="your_serpapi_api_key_here"
+python3 -m serpapi_demo "coffee" --hl en --gl us
 ```
 
-`.env.example` exists as a template, but this demo deliberately has **no
-dotenv dependency** and does not auto-load `.env`. Source it yourself if you
-want to:
+What the command does:
+
+1. Reads `SERPAPI_API_KEY` at runtime, or accepts `--api-key` to override it.
+2. Builds `GET https://serpapi.com/search` with `engine=google`, `q`, `hl`,
+   `gl`, `device` and the key as `api_key`.
+3. Sends one request per page through `urllib.request`.
+4. Checks the HTTP status, then `search_metadata.status`, then prints the organic
+   results.
+
+Each uncached request consumes plan searches. SerpApi documents identical
+requests as free for one hour through its cache, which is why `no_cache` is off
+by default. Before spending quota, inspect the redacted URL:
+
+```bash
+python3 -m serpapi_demo "coffee" --hl en --gl us --dry-run
+```
+
+The key is read only from the environment or `--api-key`. This demo never writes
+it to disk, never includes it in exception messages, and prints `api_key=REDACTED`
+in dry-run and JSON output. `.env` is ignored by git, but the demo deliberately
+does not load it; source it yourself if you keep a key there:
 
 ```bash
 set -a; . ./.env; set +a
 ```
 
-`.env` is ignored by git.
+No live request is made by this README, by the test suite or by CI. A live run
+recorded on 2026-11-29 is documented in [VALIDATION.md](VALIDATION.md); it is a
+record, not a reproducible step.
+
+## Configuration
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `SERPAPI_API_KEY` | For live searches | SerpApi private key. Read at runtime; never written to disk by this demo. |
+
+`.env.example` exists as a template. `.env` and `.env.*` are git-ignored, and
+`.env.example` is the only committed template.
 
 ### Command-line options
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `query` (positional) | — | Sent as `q`; required and must be non-empty. |
+| `query` (positional) | none | Sent as `q`; required and must be non-empty. |
 | `--api-key` | `$SERPAPI_API_KEY` | Overrides the environment variable. |
 | `--hl` | omitted | Google language code, e.g. `en`, `en-gb`, `ar`. |
 | `--gl` | omitted | Google country code, e.g. `us`, `uk`, `sa`. |
@@ -181,18 +283,11 @@ python3 -m serpapi_demo "coffee" \
 ```
 
 ```text
-Dry run — no HTTP request was made.
+Dry run · no HTTP request was made.
 GET https://serpapi.com/search?engine=google&q=coffee&hl=en&gl=us&location=Austin%2CTexas%2CUnited+States&device=desktop&start=10&api_key=REDACTED
 ```
 
 ## Usage
-
-### One live page
-
-```bash
-export SERPAPI_API_KEY="your_serpapi_api_key_here"
-python3 -m serpapi_demo "coffee" --hl en --gl us
-```
 
 ### Localized Arabic search
 
@@ -200,14 +295,14 @@ python3 -m serpapi_demo "coffee" --hl en --gl us
 python3 -m serpapi_demo "قهوة" --hl ar --gl sa --pages 2
 ```
 
-`hl` changes the interface/results language and `gl` the country context.
-Arabic queries are percent-encoded by `urllib.parse`; the client never
+`hl` changes the interface and result language, and `gl` changes the country
+context. `urllib.parse` percent-encodes Arabic queries; the client never
 hand-builds the query string.
 
-A step-by-step Arabic walkthrough — `hl` versus `gl`, `location=Cairo,Egypt`,
-dry-run redaction, the offline mock, the live shape, JSON output and exit
-codes — is in [`examples/arabic-walkthrough.md`](examples/arabic-walkthrough.md),
-with the real terminal capture in
+A step-by-step Arabic walkthrough of `hl` versus `gl`, `location=Cairo,Egypt`,
+dry-run redaction, the offline mock, the live shape, JSON output and exit codes
+is in [`examples/arabic-walkthrough.md`](examples/arabic-walkthrough.md), with
+the real terminal capture in
 [`examples/arabic-walkthrough.txt`](examples/arabic-walkthrough.txt).
 
 ### City-level location
@@ -225,7 +320,7 @@ The docs recommend resolving names through the
 ### Pagination
 
 ```bash
-python3 -m serpapi_demo "coffee" --pages 3           # pages 1-3  (start=0,10,20)
+python3 -m serpapi_demo "coffee" --pages 3            # pages 1-3  (start=0,10,20)
 python3 -m serpapi_demo "coffee" --start 20 --pages 2 # pages 3-4 (start=20,30)
 ```
 
@@ -243,9 +338,8 @@ array where each item has `start` and the parsed `response`.
 
 ### From Python code
 
-[`examples/quickstart.py`](examples/quickstart.py) calls the library directly.
-It uses the live API when `SERPAPI_API_KEY` is set and the offline mock
-otherwise:
+[`examples/quickstart.py`](examples/quickstart.py) calls the library directly. It
+uses the live API when `SERPAPI_API_KEY` is set and the offline mock otherwise:
 
 ```bash
 python3 examples/quickstart.py
@@ -288,7 +382,7 @@ A minimal synthetic response, matching the documented shape (not live data):
   "organic_results": [
     {
       "position": 1,
-      "title": "Coffee — Wikipedia",
+      "title": "Coffee - Wikipedia",
       "link": "https://example.com/coffee/wikipedia",
       "displayed_link": "example.com › coffee › wikipedia",
       "snippet": "Coffee is a brewed beverage prepared from roasted coffee beans...",
@@ -307,10 +401,10 @@ A minimal synthetic response, matching the documented shape (not live data):
 - The demo advances `start` by 10 per page, matching the documented offsets.
 - It stops early when a page has no organic results or when
   `serpapi_pagination.next` is absent.
-- SerpApi also returns `serpapi_pagination.next` / `previous` URLs that
-  preserve the original parameters; following those URLs is an equally valid
-  strategy. This demo rebuilds requests instead so it can redact the key and
-  keep the parameters explicit.
+- SerpApi also returns `serpapi_pagination.next` and `previous` URLs that preserve
+  the original parameters. Following those URLs is an equally valid strategy.
+  This demo rebuilds requests instead, so it can redact the key and keep the
+  parameters explicit.
 - Google controls the result depth: the docs note that only a few hundred
   results (roughly 450 in their example) are reachable, even when Google
   reports billions. There is no attempt to bypass that limit.
@@ -339,17 +433,17 @@ Additional rules:
 - **`200` with `search_metadata.status == "Error"`** raises
   `SearchFailedError`; the documented example message is
   `We couldn't get valid results for this search. Please try again later.`
-- **`200` with `status == "Success"` and no organic results** is *not* a
+- **`200` with `status == "Success"` and no organic results** is not a
   failure. The docs state that empty results are still a successful search and
   may include `Google hasn't returned any results for this query.` The CLI
   prints that message as a note.
 - **Retries are opt-in** (`--retries N`, default `0`). The client retries
-  `429`, `500`, `503` and transport errors with exponential
-  backoff (1s, 2s, 4s… capped at 20s) and honours a numeric `Retry-After`
-  header. Deterministic `4xx` responses are never retried.
+  `429`, `500`, `503` and transport errors with exponential backoff (1s, 2s, 4s,
+  capped at 20s) and honours a numeric `Retry-After` header. Deterministic `4xx`
+  responses are never retried.
 - **A `429` is ambiguous**: it can mean "slow down" or "quota exhausted".
-  Retrying cannot fix an exhausted plan, so the demo keeps retries off by
-  default rather than silently consuming more quota.
+  Retrying cannot fix an exhausted plan, so the demo keeps retries off by default
+  rather than silently consuming more quota.
 - Error bodies use the documented single-field shape: `{"error": "..."}`.
 - The API key is never included in exception messages, CLI output or the
   redacted URL. Live URLs are built only inside the request call.
@@ -371,10 +465,11 @@ python3 -m unittest discover -s tests -t . -v
 
 32 tests cover URL construction and encoding, parameter validation, key
 redaction, pagination stop conditions, Arabic results, documented `400`/`401`/
-`403`/`404`/`410`/`429`/`500` bodies, `200` + `status=Error`, empty-but-successful responses,
-retry counts, transient recovery, transport failures, and the CLI's exit codes
-and JSON output. Everything runs offline. The documentation traceability
-table, command log and known gaps are recorded in
+`403`/`404`/`410`/`429`/`500` bodies, `200` with `status=Error`,
+empty-but-successful responses, retry counts, transient recovery, transport
+failures, and the CLI's exit codes and JSON output. Everything runs offline; the
+suite does not read `SERPAPI_API_KEY` and never reaches the network. The
+documentation traceability table, command log and known gaps are recorded in
 [VALIDATION.md](VALIDATION.md).
 
 ## Offline mock scenarios
@@ -402,13 +497,19 @@ statuses, not to imitate live rankings.
 Only `engine=google` is implemented. Any mock-only message is prefixed with
 `Mock server:` so it cannot be mistaken for an official SerpApi response.
 
+The mock returns the same fixture set regardless of `device`, `google_domain` or
+`no_cache`; those parameters are recorded by the server and asserted by the
+tests, but they do not change the body. Real SerpApi responses carry live result
+data, `search_metadata.id`, timing fields and pagination URLs that the fixtures
+do not reproduce.
+
 ## Project layout
 
 ```text
 SerpApi-Tutorial/
 ├── README.md                  # this file
-├── README.ar.md               # Arabic translation
-├── VALIDATION.md              # live run notes and outputs
+├── README.ar.md               # Arabic version
+├── VALIDATION.md              # test, mock and live-run record
 ├── LICENSE                    # MIT
 ├── .env.example               # placeholder key template
 ├── .github/workflows/ci.yml   # Python 3.12/3.14 offline CI
@@ -421,7 +522,7 @@ SerpApi-Tutorial/
 │   ├── __main__.py            # python3 -m serpapi_demo
 │   ├── cli.py                 # argument parsing and presentation
 │   ├── client.py              # URL building, HTTP, pagination, retries
-│   ├── errors.py              # documented status -> exception mapping
+│   ├── errors.py              # documented status to exception mapping
 │   ├── mock_server.py         # offline server
 │   └── fixtures/              # synthetic response documents
 └── tests/
@@ -446,57 +547,18 @@ SerpApi-Tutorial/
 - `--endpoint` is an advanced escape hatch for proxies or the local mock; it is
   hidden from `--help` to avoid suggesting alternative production endpoints.
 
-<a id="live-verification"></a>
-
-## Live run
-
-A live check with a SerpApi key. The key exists only in the git-ignored `.env`:
-it is never committed, printed, or written to any other file by this demo.
-
-```bash
-set -a; . ./.env; set +a
-python3 -m serpapi_demo "Arabic developer community Egypt" \
-  --hl ar --gl eg --location "Cairo,Egypt" --pages 2 --json
-```
-
-The run returned 2 pages, at offsets `start=0` and `start=10`.
-- `search_metadata.status` was `Success` on both pages.
-- 19 organic results and 19 unique links.
-- `serpapi_pagination.next` was present on both pages, so `--pages 2` stopped
-  exactly where it was told to.
-- The printed `request_url` contained `api_key=REDACTED`, and the JSON output
-  file contained no key.
-- A separate direct request with the same parameters returned HTTP `200`,
-  `status=Success`, 9 organic results and 8 top-level response keys.
-- The live response itself is not committed: it contains live result data and
-  search IDs. The offline mock and the test suite remain the default,
-  reproducible path; live calls consume plan quota, while cached identical
-  requests are free per the docs.
-
-**بالعربية:** نُفّذ الاستدعاء نفسه بالمعاملات
-`--hl ar --gl eg --location 'Cairo,Egypt'` والاستعلام
-`"Arabic developer community Egypt"` عبر `--pages 2`؛ وقد أسفر عن صفحتين عند
-الإزاحتين `start=0` و`start=10`، و`status=Success` في كلتيهما، و19 نتيجة عضوية
-و19 رابطًا فريدًا، مع `serpapi_pagination.next` في الصفحتين. طُبع
-`api_key=REDACTED` في `request_url`، ولم يحتوِ ملف المخرجات على المفتاح، ولم
-يُحفظ المفتاح على القرص خارج ملف `.env` المستبعد من Git. واستدعاء مباشر إضافي
-بالمعاملات نفسها أعاد HTTP `200` مع `status=Success` و9 نتائج عضوية و8 مفاتيح
-في مستوى الاستجابة الأعلى. ويبقى خادم المحاكاة والاختبارات دون اتصال هو المسار
-الافتراضي القابل للتكرار.
-
 ## Official documentation
 
-- Google Search API reference — <https://serpapi.com/search-api>
-- Status and error codes — <https://serpapi.com/api-status-and-error-codes>
-- Pagination — <https://serpapi.com/pagination>
-- Locations API — <https://serpapi.com/locations-api>
-- Supported Google countries (`gl`) — <https://serpapi.com/google-countries>
-- Supported Google languages (`hl`) — <https://serpapi.com/google-languages>
-- Plans and quotas — <https://serpapi.com/plan>
-- API key management — <https://serpapi.com/manage-api-key>
+- Google Search API reference: <https://serpapi.com/search-api>
+- Status and error codes: <https://serpapi.com/api-status-and-error-codes>
+- Pagination: <https://serpapi.com/pagination>
+- Locations API: <https://serpapi.com/locations-api>
+- Supported Google countries (`gl`): <https://serpapi.com/google-countries>
+- Supported Google languages (`hl`): <https://serpapi.com/google-languages>
+- Plans and quotas: <https://serpapi.com/plan>
+- API key management: <https://serpapi.com/manage-api-key>
 
 ---
 
 Provided as-is for evaluation and demonstration, without warranty. This
 repository is independent of SerpApi and is not an official integration.
-

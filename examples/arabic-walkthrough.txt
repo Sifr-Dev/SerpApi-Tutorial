@@ -1,9 +1,9 @@
-# Terminal recording — Arabic walkthrough (examples/arabic-walkthrough.md)
-# Captured with `script` on 2026-11-30; Python 3.14.10; offline mock only.
+# Terminal recording: Arabic walkthrough (examples/arabic-walkthrough.md)
+# Captured with `script` on 2026-12-02; Python 3.14.10; offline mock only.
 # No API key was present in the environment and no network call was made.
 
 $ python3 -m serpapi_demo "قهوة" --hl ar --gl eg --location "Cairo,Egypt" --dry-run
-Dry run — no HTTP request was made.
+Dry run · no HTTP request was made.
 GET https://serpapi.com/search?engine=google&q=%D9%82%D9%87%D9%88%D8%A9&hl=ar&gl=eg&location=Cairo%2CEgypt&device=desktop&api_key=REDACTED
 
 Parameters that would be sent:
@@ -20,12 +20,12 @@ Official parameter reference: https://serpapi.com/search-api
 [exit=0]
 
 $ python3 -m serpapi_demo --mock "قهوة" --hl ar --gl eg --location "Cairo,Egypt" --pages 2
-SerpApi Google Search — independent demonstration
+SerpApi Google Search · independent demonstration
 Not an official SerpApi SDK. Official docs: https://serpapi.com/search-api
 Mode: offline mock with synthetic fixtures (no network calls)
 
 Page 1 · start=0 · status=Success · 10 organic result(s)
-  1. القهوة — ويكيبيديا
+  1. القهوة - ويكيبيديا
      https://example.com/ar/coffee/wikipedia
      القهوة مشروب يُحضَّر من حبوب البن المحمّصة، وهي بذور ثمار نبات البن.
   2. دليل تحضير القهوة في المنزل
@@ -72,11 +72,11 @@ Done: 2 page(s), 13 organic result(s), 13 unique link(s).
 
 $ python3 -m serpapi_demo --mock "قهوة" --hl ar --gl eg --pages 2 --json \
     | python3 -c "import json,sys; d=json.load(sys.stdin); print(d[\"mode\"], [(p[\"start\"], len(p[\"response\"][\"organic_results\"])) for p in d[\"pages\"]], d[\"request_url\"])"
-mock [(0, 10), (10, 3)] http://127.0.0.1:42073/search?engine=google&q=%D9%82%D9%87%D9%88%D8%A9&hl=ar&gl=eg&device=desktop&api_key=REDACTED
+mock [(0, 10), (10, 3)] http://127.0.0.1:45045/search?engine=google&q=%D9%82%D9%87%D9%88%D8%A9&hl=ar&gl=eg&device=desktop&api_key=REDACTED
 [exit=0]
 
 $ python3 -m serpapi_demo --mock "demo-error-429"
-SerpApi Google Search — independent demonstration
+SerpApi Google Search · independent demonstration
 Not an official SerpApi SDK. Official docs: https://serpapi.com/search-api
 Mode: offline mock with synthetic fixtures (no network calls)
 Error: Your account has run out of searches.
@@ -86,7 +86,7 @@ Error reference: https://serpapi.com/api-status-and-error-codes
 [exit=1]
 
 $ python3 -m serpapi_demo --mock "قهوة" --start 15
-SerpApi Google Search — independent demonstration
+SerpApi Google Search · independent demonstration
 Not an official SerpApi SDK. Official docs: https://serpapi.com/search-api
 Mode: offline mock with synthetic fixtures (no network calls)
 Configuration error: start must be a multiple of 10; the documented page offsets are 0, 10, 20, ...
