@@ -87,7 +87,8 @@ python3 -m serpapi_demo --mock "coffee" --hl en --gl us --pages 3
 
 ## المتطلبات
 
-- Python **3.9 أو أحدث**.
+- Python **3.9 أو أحدث**. يشغّل CI الاختبارات على 3.9 و3.10 و3.11 و3.12
+  و3.13 و3.14، فالنطاق مُختبَر فعليًا لا مجرد ادعاء.
 - لا حزم خارجية، ولا خطوة بناء، ولا حاجة إلى بيئة افتراضية.
 - للاستدعاءات الحقيقية فقط: حساب SerpApi ومفتاح API.
 
@@ -671,7 +672,7 @@ SerpApi-Tutorial/
 ├── VALIDATION.md                  # ما تم التحقق منه والأوامر المنفذة ومخرجاتها
 ├── LICENSE                        # MIT
 ├── .env.example                   # قالب مفتاح وهمي
-├── .github/workflows/ci.yml       # تكامل مستمر دون اتصال على Python 3.12/3.14
+├── .github/workflows/ci.yml       # تكامل مستمر دون اتصال على Python 3.9-3.14
 ├── examples/
 │   ├── quickstart.py              # مثال على استخدام المكتبة
 │   ├── arabic-walkthrough.md      # مسار عربي عبر hl وgl وlocation
