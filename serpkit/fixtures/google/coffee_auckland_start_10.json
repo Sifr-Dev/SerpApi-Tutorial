@@ -1,0 +1,145 @@
+{
+  "search_metadata": {
+    "id": "6a1f2c9d4e8b7a3c5d1e0f92",
+    "status": "Success",
+    "json_endpoint": "http://fixture.local/searches/6a1f2c9d4e8b7a3c5d1e0f92.json",
+    "created_at": "2026-12-05 01:10:22 UTC",
+    "processed_at": "2026-12-05 01:10:23 UTC",
+    "google_url": "https://www.google.com/search?q=coffee+auckland",
+    "raw_html_file": "http://fixture.local/searches/6a1f2c9d4e8b7a3c5d1e0f92.html",
+    "total_time_taken": 1.31
+  },
+  "search_parameters": {
+    "engine": "google",
+    "q": "coffee auckland",
+    "start": 10,
+    "device": "desktop",
+    "api_key": "test-key"
+  },
+  "search_information": {
+    "query_displayed": "coffee auckland",
+    "total_results": 1840000,
+    "time_taken_displayed": 0.44,
+    "organic_results_state": "Results for exact spelling"
+  },
+  "organic_results": [
+    {
+      "position": 11,
+      "title": "Waiheke Island coffee and ferry timing",
+      "link": "https://example.net/waiheke-coffee",
+      "displayed_link": "example.net",
+      "snippet": "Two roasters on the island and the ferries that get you there before nine.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 12,
+      "title": "Decaf that does not taste like decaf",
+      "link": "https://example.com/decaf-nz",
+      "displayed_link": "example.com",
+      "snippet": "Sugarcane process, water process, and three bags worth buying.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 13,
+      "title": "Barista courses in Auckland",
+      "link": "https://example.co.nz/barista-courses",
+      "displayed_link": "example.co.nz",
+      "snippet": "Six providers, hours, cost, and what a certificate is worth to employers.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 14,
+      "title": "Milk, alt milk and the flat white",
+      "link": "https://example.org/alt-milk-nz",
+      "displayed_link": "example.org",
+      "snippet": "Which brands steam well and which split.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 15,
+      "title": "Coffee gear shops that will service a machine",
+      "link": "https://example.net/gear-service",
+      "displayed_link": "example.net",
+      "snippet": "Service turnaround times reported by four shops.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 16,
+      "title": "A short history of the Auckland espresso scene",
+      "link": "https://example.com/akl-espresso-history",
+      "displayed_link": "example.com",
+      "snippet": "From the first lever machine to the third wave.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 17,
+      "title": "Newmarket office coffee, ranked by staff",
+      "link": "https://example.co.nz/newmarket-office-coffee",
+      "displayed_link": "example.co.nz",
+      "snippet": "An unscientific survey of 12 offices.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 18,
+      "title": "Cold brew around the city",
+      "link": "https://example.org/cold-brew-akl",
+      "displayed_link": "example.org",
+      "snippet": "Where it is made in house and where it is bought in.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 19,
+      "title": "What a kilo of beans costs in Auckland",
+      "link": "https://example.net/bean-prices-nz",
+      "displayed_link": "example.net",
+      "snippet": "Price per kilo across 18 roasters, collected in one week.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 20,
+      "title": "Coffee subscriptions that ship within NZ",
+      "link": "https://example.com/nz-coffee-subs",
+      "displayed_link": "example.com",
+      "snippet": "Five subscriptions, shipping costs and cancellation terms.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    }
+  ],
+  "pagination": {
+    "current": 2,
+    "next": null,
+    "previous": "http://fixture.local/search.json?engine=google&q=coffee+auckland&start=0&device=desktop&api_key=test-key",
+    "other_pages": {
+      "1": "http://fixture.local/search.json?engine=google&q=coffee+auckland&start=0&device=desktop&api_key=test-key"
+    }
+  }
+}

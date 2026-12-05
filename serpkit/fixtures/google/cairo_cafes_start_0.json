@@ -1,0 +1,88 @@
+{
+  "search_metadata": {
+    "id": "6a1f2c9d4e8b7a3c5d1e0f93",
+    "status": "Success",
+    "json_endpoint": "http://fixture.local/searches/6a1f2c9d4e8b7a3c5d1e0f93.json",
+    "created_at": "2026-12-05 01:10:22 UTC",
+    "processed_at": "2026-12-05 01:10:23 UTC",
+    "google_url": "https://www.google.com/search?q=مقاهي+القاهرة",
+    "raw_html_file": "http://fixture.local/searches/6a1f2c9d4e8b7a3c5d1e0f93.html",
+    "total_time_taken": 1.31
+  },
+  "search_parameters": {
+    "engine": "google",
+    "q": "مقاهي القاهرة",
+    "start": 0,
+    "device": "desktop",
+    "api_key": "test-key"
+  },
+  "search_information": {
+    "query_displayed": "مقاهي القاهرة",
+    "total_results": 1840000,
+    "time_taken_displayed": 0.44,
+    "organic_results_state": "Results for exact spelling"
+  },
+  "organic_results": [
+    {
+      "position": 1,
+      "title": "أفضل ١٠ مقاهي في القاهرة",
+      "link": "https://example.com/ar/cairo-cafes",
+      "displayed_link": "example.com",
+      "snippet": "دليل مختصر لأفضل المقاهي في وسط البلد والزمالك، مع أسعار تقريبية.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 2,
+      "title": "كيف تختار حبوب القهوة",
+      "link": "https://example.org/ar/coffee-beans",
+      "displayed_link": "example.org",
+      "snippet": "الفرق بين التحميص الفاتح والغامق وأثره على الطعم.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 3,
+      "title": "القهوة التركية: الطريقة الأصلية",
+      "link": "https://example.net/ar/turkish-coffee",
+      "displayed_link": "example.net",
+      "snippet": "خطوات التحضير على الرمل، والمقادير الدقيقة.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 4,
+      "title": "مصادر تعلم الباريستا بالعربية",
+      "link": "https://example.com/ar/barista",
+      "displayed_link": "example.com",
+      "snippet": "دورات مجانية ومدفوعة، وروابط لمحتوى مرئي.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 5,
+      "title": "أسعار ماكينات الإسبريسو في مصر",
+      "link": "https://example.org/ar/espresso-machines",
+      "displayed_link": "example.org",
+      "snippet": "مقارنة بين ست ماكينات منزلية متاحة في السوق.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    }
+  ],
+  "pagination": {
+    "current": 1,
+    "next": null,
+    "previous": null,
+    "other_pages": {}
+  }
+}

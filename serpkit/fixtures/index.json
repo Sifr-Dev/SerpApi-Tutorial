@@ -1,0 +1,9 @@
+{
+  "note": "Map from request to fixture file. Built by tools/make_fixtures.py.",
+  "routes": {
+    "search:google:coffee auckland:0": "google/coffee_auckland_start_0.json",
+    "search:google:coffee auckland:10": "google/coffee_auckland_start_10.json",
+    "search:google:مقاهي القاهرة:0": "google/cairo_cafes_start_0.json",
+    "archive:6a1f2c9d4e8b7a3c5d1e0f92": "archive/6a1f2c9d4e8b7a3c5d1e0f92.json"
+  }
+}

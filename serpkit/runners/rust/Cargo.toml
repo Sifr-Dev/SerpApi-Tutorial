@@ -1,0 +1,10 @@
+[package]
+name = "serpkit-runner"
+version = "0.1.0"
+edition = "2021"
+description = "Rust conformance runner for the serpkit contract spec, no dependencies"
+license = "MIT"
+
+[[bin]]
+name = "serpkit-runner"
+path = "src/main.rs"

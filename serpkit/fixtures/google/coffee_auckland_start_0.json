@@ -1,0 +1,145 @@
+{
+  "search_metadata": {
+    "id": "6a1f2c9d4e8b7a3c5d1e0f92",
+    "status": "Success",
+    "json_endpoint": "http://fixture.local/searches/6a1f2c9d4e8b7a3c5d1e0f92.json",
+    "created_at": "2026-12-05 01:10:22 UTC",
+    "processed_at": "2026-12-05 01:10:23 UTC",
+    "google_url": "https://www.google.com/search?q=coffee+auckland",
+    "raw_html_file": "http://fixture.local/searches/6a1f2c9d4e8b7a3c5d1e0f92.html",
+    "total_time_taken": 1.31
+  },
+  "search_parameters": {
+    "engine": "google",
+    "q": "coffee auckland",
+    "start": 0,
+    "device": "desktop",
+    "api_key": "test-key"
+  },
+  "search_information": {
+    "query_displayed": "coffee auckland",
+    "total_results": 1840000,
+    "time_taken_displayed": 0.44,
+    "organic_results_state": "Results for exact spelling"
+  },
+  "organic_results": [
+    {
+      "position": 1,
+      "title": "Best coffee in Auckland: 21 cafes worth the walk",
+      "link": "https://example.co.nz/auckland/best-coffee",
+      "displayed_link": "example.co.nz",
+      "snippet": "From K Road roasters to Ponsonby espresso bars, the spots locals actually queue for.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 2,
+      "title": "Auckland coffee guide 2026",
+      "link": "https://example.org/auckland-coffee-guide",
+      "displayed_link": "example.org",
+      "snippet": "A neighbourhood by neighbourhood look at who is roasting what this year.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 3,
+      "title": "Specialty roasters in Tāmaki Makaurau",
+      "link": "https://example.net/nz/specialty-roasters",
+      "displayed_link": "example.net",
+      "snippet": "Nine roasters, their flagship beans, and where to drink them.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 4,
+      "title": "The flat white, explained",
+      "link": "https://example.com/flat-white",
+      "displayed_link": "example.com",
+      "snippet": "Why the Antipodean standard differs from a latte, and where to find a good one.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 5,
+      "title": "Karangahape Road cafe crawl",
+      "link": "https://example.co.nz/k-road-cafes",
+      "displayed_link": "example.co.nz",
+      "snippet": "Six cafes in 900 metres, ranked by filter quality.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 6,
+      "title": "Ponsonby brunch and coffee map",
+      "link": "https://example.org/ponsonby-brunch",
+      "displayed_link": "example.org",
+      "snippet": "A map of the strip with opening hours and whether they take bookings.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 7,
+      "title": "Auckland's best espresso bars",
+      "link": "https://example.net/auckland-espresso",
+      "displayed_link": "example.net",
+      "snippet": "Short, sharp, standing room only.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 8,
+      "title": "Coffee festivals and cuppings this season",
+      "link": "https://example.com/nz-coffee-events",
+      "displayed_link": "example.com",
+      "snippet": "Dates, venues and whether you need a ticket.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 9,
+      "title": "How Auckland roasters source green beans",
+      "link": "https://example.co.nz/green-beans",
+      "displayed_link": "example.co.nz",
+      "snippet": "Direct trade, importers, and what the price of a kilo looks like in 2026.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    },
+    {
+      "position": 10,
+      "title": "Home espresso setups for small kitchens",
+      "link": "https://example.org/home-espresso-nz",
+      "displayed_link": "example.org",
+      "snippet": "What fits under a standard Auckland bench, with prices in NZD.",
+      "snippet_highlighted_words": [
+        "coffee"
+      ],
+      "favicon": "https://serpapi.com/searches/6a1f2c/coffee.png"
+    }
+  ],
+  "pagination": {
+    "current": 1,
+    "next": "http://fixture.local/search.json?engine=google&q=coffee+auckland&start=10&device=desktop&api_key=test-key",
+    "previous": null,
+    "other_pages": {
+      "2": "http://fixture.local/search.json?engine=google&q=coffee+auckland&start=10&device=desktop&api_key=test-key"
+    }
+  }
+}

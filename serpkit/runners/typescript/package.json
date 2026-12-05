@@ -1,0 +1,15 @@
+{
+  "name": "serpkit-runner-typescript",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TypeScript conformance runner for the serpkit contract spec",
+  "scripts": {
+    "build": "tsc -p .",
+    "run": "node dist/main.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  },
+  "license": "MIT"
+}
