@@ -571,3 +571,4 @@ MIT. See [LICENSE](LICENSE).
 
 Provided as-is for evaluation and demonstration, without warranty. This
 repository is independent of SerpApi and is not an official integration.
+

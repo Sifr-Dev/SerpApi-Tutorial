@@ -60,3 +60,4 @@ Two requirements are stricter than the public clients (Retry-After, following pa
 finer grained (410 versus 404). They are marked here so that nobody reads the passing suite as "matches
 the SDKs exactly". Everything else, the status mapping, the error bodies and the 200 with an error key,
 follows the published behaviour.
+

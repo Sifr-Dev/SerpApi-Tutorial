@@ -91,3 +91,4 @@ Not an official SerpApi SDK. Official docs: https://serpapi.com/search-api
 Mode: offline mock with synthetic fixtures (no network calls)
 Configuration error: start must be a multiple of 10; the documented page offsets are 0, 10, 20, ...
 [exit=2]
+
