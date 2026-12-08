@@ -147,3 +147,4 @@ write("index.json", {
     },
 })
 print("fixtures written:", sum(1 for _ in fx.rglob("*.json")))
+

@@ -732,3 +732,4 @@ MIT. راجع [LICENSE](LICENSE).
 مستقل عن SerpApi وليس تكاملًا رسميًا.
 
 </div>
+

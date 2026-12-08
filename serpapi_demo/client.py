@@ -286,3 +286,4 @@ class SerpApiClient:
                 return min(float(retry_after), self.config.retry_max_seconds)
         delay = self.config.retry_base_seconds * (2 ** attempt)
         return min(delay, self.config.retry_max_seconds)
+
