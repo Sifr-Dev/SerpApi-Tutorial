@@ -71,7 +71,7 @@ $ echo $?
 0
 ```
 
-## Live run (recorded 2025-01-06)
+## Live run (recorded 2025-01-18)
 
 ```console
 $ set -a; . ./.env; set +a

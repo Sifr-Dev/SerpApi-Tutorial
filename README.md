@@ -223,7 +223,7 @@ set -a; . ./.env; set +a
 ```
 
 No live request is made by this README, by the test suite or by CI. A live run
-recorded on 2025-01-06 is documented in [VALIDATION.md](VALIDATION.md); it is a
+recorded on 2025-01-18 is documented in [VALIDATION.md](VALIDATION.md); it is a
 record, not a reproducible step.
 
 ## Configuration
