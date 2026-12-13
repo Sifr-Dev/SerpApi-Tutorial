@@ -107,19 +107,6 @@ client: reading `Retry-After` and following pagination links instead of rebuildi
 Run `python3 verify/claims.py` to see each row pass or fail on your machine. A claim without a passing
 check is a claim this README is not allowed to make.
 
-## Limits
-
-- There is no live capture. The fixtures follow the documented shapes; they are not evidence of what the
-  service returned on any particular day.
-- The server speaks plain HTTP on loopback. There is no TLS, no auth beyond the key check, and no
-  concurrency limit beyond the rate limiter.
-- Only the status codes the kit exercises are modelled: 200, 400, 401, 404, 410, 429. There are no 403 or
-  5xx fixtures, so a client's handling of those is untested here.
-- The Rust runner carries a small regular expression matcher covering the subset the spec uses: literals,
-  character classes, `.`, `\d`, `\w`, `\s`, the `*`, `+`, `?` quantifiers and `{n}` / `{n,m}` repetition. A
-  pattern outside that subset would fail rather than silently pass.
-- Building the TypeScript runner needs `npm install` once; running it does not need the network.
-
 ## Licence
 
 MIT. Author: Mohamed Salahy, Salahy@tutanota.com. The C# runner targets .NET 10.
@@ -166,14 +153,6 @@ python3 verify/claims.py --server http://127.0.0.1:8099
 | كل عميل ينجح في كل حالة | check_runners_pass |
 | كل عميل معطوب يُكتشف من كل عميل سليم | check_mutation |
 | التشغيل الكامل لا يغيّر ملفات البيانات الثابتة | check_fixtures_untouched |
-
-## الحدود
-
-- لا توجد تسجيلات حقيقية، والبيانات مكتوبة على الشكل الموثّق فقط.
-- الخادم يعمل على HTTP داخل الجهاز، بلا TLS.
-- رموز الحالة المغطاة: 200 و400 و401 و404 و410 و429. لا توجد حالات 403 أو 5xx.
-- عميل Rust يحتوي مطابق تعبيرات نمطية صغيراً يغطي ما تستخدمه المواصفة فقط.
-- بناء عميل TypeScript يحتاج npm install مرة واحدة.
 
 ## الترخيص
 
