@@ -534,22 +534,6 @@ SerpApi-Tutorial/
     └── test_cli.py
 ```
 
-## Limitations
-
-- The demo targets the **Google Search** engine only. Other engines have their
-  own parameter sets and are out of scope.
-- The mock server is not a simulator of Google or of SerpApi's ranking. It
-  returns fixed synthetic documents and a small set of documented errors.
-- The fixture result links use `example.com` on purpose; the fixtures are
-  synthetic and no key is stored in the repository.
-- Live calls consume plan searches; cached identical requests are free per the
-  docs, which is why `no_cache` defaults to off.
-- SerpApi can change parameters and response fields. Check the official docs
-  before production use.
-- Pagination depth is limited by Google, not by this client.
-- `--endpoint` is an advanced escape hatch for proxies or the local mock; it is
-  hidden from `--help` to avoid suggesting alternative production endpoints.
-
 ## Official documentation
 
 - Google Search API reference: <https://serpapi.com/search-api>
@@ -571,4 +555,3 @@ MIT. See [LICENSE](LICENSE).
 
 Provided as-is for evaluation and demonstration, without warranty. This
 repository is independent of SerpApi and is not an official integration.
-
