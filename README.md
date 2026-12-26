@@ -144,7 +144,7 @@ API failure, and `2` means a local configuration error.
 - [Tests](#tests)
 - [Offline mock scenarios](#offline-mock-scenarios)
 - [Project layout](#project-layout)
-- [Limitations](#limitations)
+- [What it is not](#what-it-is-not)
 - [Official documentation](#official-documentation)
 
 ## What it demonstrates
@@ -547,7 +547,7 @@ SerpApi-Tutorial/
 
 ---
 
-<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/serpapi-tutorial/">SerpApi</a> · part of <a href="https://sifr.is-a.dev">Sifr</a> · <a href="assets/brand/README.md">Brand assets</a></sub></p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://salahi.dev/work/serpapi-tutorial">SerpApi</a> · part of <a href="https://salahi.dev">Sifr</a> · <a href="assets/brand/README.md">Brand assets</a></sub></p>
 
 ## License
 

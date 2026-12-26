@@ -88,7 +88,7 @@ the wild (`/searches/{id}.json` in the Python and Ruby clients, `search_archive.
 docs), expired archives are 410 rather than 404, and two requirements here are stricter than any public
 client: reading `Retry-After` and following pagination links instead of rebuilding the query.
 
-## Claims and the gate behind each one
+## Claims and the check behind each one
 
 | Claim | Gate |
 | --- | --- |
@@ -109,7 +109,7 @@ check is a claim this README is not allowed to make.
 
 ## Licence
 
-MIT. Author: Mohamed Salahy, Salahy@tutanota.com. The C# runner targets .NET 10.
+MIT. Author: Mohamed Abdullah Salahi, Salahy@tutanota.com. The C# runner targets .NET 10.
 
 ---
 
@@ -156,4 +156,4 @@ python3 verify/claims.py --server http://127.0.0.1:8099
 
 ## الترخيص
 
-MIT. المؤلف: Mohamed Salahy، Salahy@tutanota.com.
+MIT. المؤلف: Mohamed Abdullah Salahi، Salahy@tutanota.com.
